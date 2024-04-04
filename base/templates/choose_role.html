@@ -1,0 +1,43 @@
+{% extends 'main.html' %}
+
+{% block title %}
+Choose Role
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- Lawyer Card -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <img src="https://www.totallylegal.com/getasset/c3ee2a89-b973-445f-9337-1ca05736c950/" class="card-img-top" alt="Lawyer" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">I'm a Lawyer</h5>
+                    <p class="card-text">Register to connect with clients.</p>
+                    <form action="{% url 'register' %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="role" value="lawyer">
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer/User Card -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <img src="https://www.pngkey.com/png/detail/138-1388270_transparent-user-png-icon.png" class="card-img-top" alt="Customer" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">I'm a Customer/User</h5>
+                    <p class="card-text">Sign up to get legal assistance.</p>
+                    <form action="{% url 'register' %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="role" value="customer">
+                        <button type="submit" class="btn btn-secondary">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

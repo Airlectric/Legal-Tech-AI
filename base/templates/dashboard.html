@@ -1,0 +1,41 @@
+{% extends 'main.html' %}
+
+{% block title %}
+Dashboard - Legal Tech
+{% endblock %}
+
+{% block content %}
+<!-- Main container fluid -->
+<div class="container-fluid p-0">
+    <!-- Full row for sidebar and content -->
+    <div class="row g-0">
+        <!-- Collapsible Sidebar -->
+        <nav id="sidebarCollapse" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+            <!-- Sidebar content -->
+            <div class="position-sticky pt-3 sidebar-sticky">
+
+                <!-- Category and Lawyer Suggestion -->
+                <div class="category-section mt-4">
+                    <h3 class="category-heading">Category of Your Case</h3>
+                    <p class="category-description">Based on your query, the category of your case is <span class="category-name">[Category Name]</span>.</p>
+                    <button type="button" class="btn btn-success contact-lawyer-btn">Contact a Lawyer</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header py-3">
+                <h1 class="dashboard-heading">Input Your Query or Information</h1>
+                <p class="dashboard-subheading">Unlock the power of AI to access legal information and resources.</p>
+            </div>
+            <!-- Search Bar -->
+            <div class="input-group mb-3 search-bar">
+                <input type="text" class="form-control search-input" placeholder="Search..." aria-label="Search" aria-describedby="button-search">
+                <button class="btn btn-outline-secondary" type="button" id="button-search">Search</button>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}

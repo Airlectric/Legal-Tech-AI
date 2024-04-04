@@ -1,0 +1,37 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="registration-form w-100">
+        {% csrf_token %}
+        <input type="hidden" name="role" value="{{ role }}">
+        {% if role == 'lawyer' %}
+            <h3 class="text-center mb-3">Register as a Lawyer</h3>
+            <!-- Render Lawyer Registration Form -->
+            <form action="{% url 'register_lawyer' %}" method="post" class="form-content">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        <input type="{{ field.field.widget.input_type }}" name="{{ field.name }}" class="form-control" id="{{ field.id_for_label }}" placeholder="{{ field.help_text }}">
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary w-100">Register as Lawyer</button>
+            </form>
+        {% else %}
+            <h3 class="text-center mb-3">Register as a Customer/User</h3>
+            <!-- Render Customer/User Registration Form -->
+            <form action="{% url 'register_user' %}" method="post" class="form-content">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        <input type="{{ field.field.widget.input_type }}" name="{{ field.name }}" class="form-control" id="{{ field.id_for_label }}" placeholder="{{ field.help_text }}">
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary w-100">Register as Customer/User</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
