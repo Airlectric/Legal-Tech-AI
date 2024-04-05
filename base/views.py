@@ -138,15 +138,34 @@ def dashboard(request, user_role=None, user_identifier=None):
 
 
 ## chatbot integration
-
+# views.py
 from .utils import get_completion
+from .utils import get_legal_category, get_legal_advice
 
-def generate_completion(request):
+def collect_messages(prompt, context):
+    category = get_legal_category(prompt)
+    legal_advice = get_legal_advice(prompt, category)
+    
+    context.append({'role': 'user', 'content': prompt})
+    context.append({'role': 'assistant', 'content': legal_advice})
+    
+    return category, legal_advice
+
+
+
+from django.http import JsonResponse
+
+def generate_completion_view(request):
     if request.method == 'POST':
         prompt = request.POST.get('prompt')
-        completion = get_completion(prompt)
-        return render(request, 'completion_result.html', {'prompt': prompt, 'completion': completion})
-    return render(request, 'index.html')
+        if prompt:
+            completion = get_completion(prompt)
+            return JsonResponse({'prompt': prompt, 'completion': completion})
+        else:
+            return JsonResponse({'error': 'No prompt provided'}, status=400)
+    else:
+        return JsonResponse({'error': 'Only POST requests are supported'}, status=400)
+
 
 
     

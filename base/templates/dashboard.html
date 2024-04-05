@@ -9,8 +9,6 @@
 <div class="container-fluid p-0">
     <!-- Full row for sidebar and content -->
     <div class="row g-0">
-        <!-- Collapsible Sidebar -->
-        <!-- ... existing sidebar content ... -->
 
         <!-- Main Content Area -->
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
@@ -87,6 +85,7 @@
 
                 <!DOCTYPE html>
                 <html lang="en">
+                
                 <head>
                     <meta charset="UTF-8">
                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -103,48 +102,183 @@
                             top: 10px;
                             right: 10px;
                         }
-                       
+                
                         .card-custom {
-                            margin-top: 100px; 
+                            margin-top: 100px;
                             width: 90%;
                         }
+                
                         .search-bar {
                             position: fixed;
                             bottom: 10px;
                             left: 50%;
                             transform: translateX(-50%);
-                            width: 80%; 
+                            width: 60%;
+                        }
+                
+                        /* Chat styles */
+                        .chat-container {
+                            max-height: 300px; /* Limit chat container height */
+                            overflow-y: auto; /* Enable vertical scroll */
+                        }
+                
+                        .message {
+                            margin-bottom: 10px;
+                        }
+                
+                        /* Dynamic textarea */
+                        #prompt {
+                            resize: vertical;
+                            min-height: 50px; /* Minimum height */
+                            max-height: 150px; /* Maximum height */
                         }
                     </style>
                 </head>
+                
                 <body class="bg-light">
-                    <div class="container py-15">
-                        <a href="#" class="btn btn-md btn-outline-dark mt-3">
-                            <i class="bi bi-telephone-fill"></i> Contact a Lawyer
-                        </a>
-                        <img src="{{ picture }}" alt="Profile Image" class="rounded-circle profile-img">
+                    <div class="container py-3">
+                          <!-- Sidebar -->
+    <nav class="navbar navbar-inverse fixed-top" id="sidebar-wrapper" role="navigation">
+        <ul class="nav sidebar-nav">
+          <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <a href="#">Brand</a></div></div>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#team">Team</a></li>
+          <li class="dropdown">
+          <a href="#works" class="dropdown-toggle"  data-toggle="dropdown">Works <span class="caret"></span></a>
+        <ul class="dropdown-menu animated fadeInLeft" role="menu">
+         <div class="dropdown-header">Dropdown heading</div>
+         <li><a href="#pictures">Pictures</a></li>
+         <li><a href="#videos">Videeos</a></li>
+         <li><a href="#books">Books</a></li>
+         <li><a href="#art">Art</a></li>
+         <li><a href="#awards">Awards</a></li>
+         </ul>
+         </li>
+         <li><a href="#services">Services</a></li>
+         <li><a href="#contact">Contact</a></li>
+         <li><a href="#followme">Follow me</a></li>
+         </ul>
+     </nav>
                         <div class="row justify-content-center">
-                            <div class="col-lg-12">
-                                <div class="card shadow-lg card-custom ">
+                            <div class="col-lg-8">
+                                <div id="welcomeMessage" class="card shadow-lg card-custom">
                                     <div class="card-body p-2 rounded-" style="background-color: #35363d;">
-                                        <h2 class="fw-bold text-center mb-2" style="color: #868595;">Welcome, {{ name }}</h2>
+                                        <h2 id="welcomeText" class="fw-bold text-center $zindex-toast: 1020;" style="color: #868595;">Welcome, {{ name }}</h2>
                                         <!-- Content of the card -->
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="input-group input-group-lg search-bar shadow-lg ">
-                        <input type="text" class="form-control" placeholder="Enter a prompt here...">
-                        <button class="btn btn-dark" type="button">Go</button>
+                    <div class="container-fluid p-0">
+                        <div class="row g-0">
+                            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                                <div class="customer-content">
+                                    <!-- Chat container -->
+                                    <div id="chatContainer" class="chat-container">
+                                        <!-- Chat messages will be displayed here -->
+                                    </div>
+                                    <form id="completionForm" class="mt-3">
+                                        {% csrf_token %}
+                                        <div class="input-group input-group-lg search-bar shadow-lg">
+                                            <textarea class="form-control" id="prompt" name="prompt"
+                                                placeholder="Enter a prompt here..." rows="1" cols="50"></textarea>
+                                            <button type="submit" class="btn btn-dark" id="generateButton">Generate Completion</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </main>
+                        </div>
                     </div>
+                
+                    <script>
+                        // Function to append message to chat container
+                        function appendMessage(message) {
+                            const chatContainer = document.getElementById("chatContainer");
+                            const messageDiv = document.createElement("div");
+                            messageDiv.classList.add("message");
+                            messageDiv.innerHTML = message;
+                            chatContainer.appendChild(messageDiv);
+                            // Scroll to bottom of chat container
+                            chatContainer.scrollTop = chatContainer.scrollHeight;
+                        }
+                
+                        // Function to save chat history to local storage
+                        function saveChatToLocalStorage(message) {
+                            let chatHistory = localStorage.getItem("chatHistory");
+                            if (!chatHistory) {
+                                chatHistory = [];
+                            } else {
+                                chatHistory = JSON.parse(chatHistory);
+                            }
+                            chatHistory.push(message);
+                            localStorage.setItem("chatHistory", JSON.stringify(chatHistory));
+                        }
+                
+                        // Function to load chat history from local storage
+                        function loadChatHistory() {
+                            const chatHistory = localStorage.getItem("chatHistory");
+                            if (chatHistory) {
+                                const messages = JSON.parse(chatHistory);
+                                messages.forEach(message => {
+                                    appendMessage(message);
+                                });
+                            }
+                        }
+                
+                        // Load chat history when the page loads
+                        window.onload = function() {
+                            loadChatHistory();
+                        };
+                
+                        // Move welcome message up as chat progresses
+                        window.addEventListener("DOMContentLoaded", function() {
+                            const welcomeMessage = document.getElementById("welcomeMessage");
+                            const chatContainer = document.getElementById("chatContainer");
+                            chatContainer.addEventListener("scroll", function() {
+                                const distanceFromTop = chatContainer.scrollTop;
+                                welcomeMessage.style.marginTop = `-${distanceFromTop}px`;
+                            });
+                        });
+                
+                        document.getElementById("completionForm").addEventListener("submit", function(event) {
+                            event.preventDefault();
+                            const prompt = document.getElementById("prompt").value;
+                            fetch("{% url 'generate_completion' %}", {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/x-www-form-urlencoded',
+                                        'X-CSRFToken': '{{ csrf_token }}'
+                                    },
+                                    body: new URLSearchParams({
+                                        prompt: prompt
+                                    })
+                                })
+                                .then(response => response.json())
+                                .then(data => {
+                                    document.getElementById("prompt").value = ""; // Clear the prompt field
+                                    const message = `
+                                        <p><strong>Prompt:</strong> ${data.prompt}</p>
+                                        <p><strong>Completion:</strong> ${data.completion}</p>
+                                    `;
+                                    appendMessage(message);
+                                    saveChatToLocalStorage(message);
+                                })
+                                .catch(error => console.error('Error:', error));
+                        });
+                    </script>
                 
                     <!-- Bootstrap Bundle with Popper -->
                     <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
                 </body>
+                
                 </html>
                 
-
+                
             </div>
             {% else %}
             <!-- Default content for other roles or guests -->
@@ -153,9 +287,6 @@
                 <!-- Display general information -->
             </div>
             {% endif %}
-
-            <!-- Search Bar -->
-            <!-- ... existing search bar content ... -->
         </main>
     </div>
 </div>

@@ -10,4 +10,8 @@ urlpatterns = [
     path('register/', views.register, name='register'),
     path('register-lawyer/', views.register_lawyer, name='register_lawyer'),
     path('register-customer/', views.register_customer, name='register_customer'),
+
+    path('generate-completion/', views.generate_completion_view, name='generate_completion'),
+
+
 ]
