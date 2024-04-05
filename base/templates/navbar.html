@@ -6,7 +6,6 @@
     <title>Legal Tech</title>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <style>
-      
         .navbar {
             background-color: #343a40; 
         }
@@ -21,7 +20,7 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <ul class="navbar-nav ml-auto">
                     {% if user.is_authenticated %}
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'logout' %}">Logout</a>
@@ -30,7 +29,13 @@
                     <li class="nav-item">
                         <form action="{% provider_login_url 'google' %}?next={% url 'choose_role' %}" method="post">
                             {% csrf_token %}
-                            <button type="submit" class="btn btn-dark btn-lg btn-block">Login</button>
+                            <button type="submit" class="btn btn-dark btn-md">Login</button>
+                        </form>
+                    </li>
+                    <li class="nav-item">
+                        <form action="{% provider_login_url 'google' %}?next={% url 'choose_role' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-primary btn-md">Sign Up</button>
                         </form>
                     </li>
                     {% endif %}

@@ -1,46 +1,49 @@
 {% extends 'main.html' %}
 
 {% block title %}
-Google Sign In
+LegalTech for All: Empowering Access to Justice with AI in Ghana
 {% endblock %}
 
 {% block content %}
-{% load socialaccount %}
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <!-- Image -->
-                            <img src="https://assets-global.website-files.com/5f1dedb17a2f0e053d11f0be/61734338eabf6dc1351c7061_Article_Technology-Competitive-Advantage.jpg" class="img-fluid" alt="Image">
-                        </div>
-                        <div class="col-md-6">
-                            <!-- Google Sign In Form -->
-                            <h2 class="card-title">Sign In with Google</h2>
-                            <form action="{% provider_login_url 'google' %}?next={% url 'choose_role' %}" method="post">
-                                {% csrf_token %}
-                                <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In or Sign Up with Google</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<!-- Hero Section with Background Image and Overlay -->
+<div class="hero-section mt-5" style="background-image: url('https://assets-global.website-files.com/5f1dedb17a2f0e053d11f0be/61734338eabf6dc1351c7061_Article_Technology-Competitive-Advantage.jpg'); background-size: cover; background-position: center;">
+    <div class="overlay" style="background: rgba(0, 0, 0, 0.5); padding: 100px 0;">
+        <div class="container text-center text-white">
+            <h1>LegalTech for All</h1>
+            <h2>Empowering Access to Justice with AI in Ghana</h2>
+            <p>Democratizing legal assistance for marginalized communities</p>
+            <a href="#learn-more" class="btn btn-primary btn-lg mt-3">Learn More</a>
         </div>
     </div>
-
-    {% if user.is_authenticated %}
-    <div class="row justify-content-center mt-3">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-body text-center">
-                    <p class="user-info">You are signed in as {{ user.email }}</p>
-                </div>
-            </div>
-        </div>
-    </div>
-    {% endif %}
-    <br><br><br><br><br><br><br>
 </div>
+
+<!-- Services Section -->
+<section id="services" class="container my-5">
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card service-card">
+                <div class="card-body">
+                    <h5 class="card-title">AI Legal Advisor</h5>
+                    <p class="card-text">Get instant legal advice using our AI-powered legal advisor.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card service-card">
+                <div class="card-body">
+                    <h5 class="card-title">Document Automation</h5>
+                    <p class="card-text">Automate your legal documents with ease and precision.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card service-card">
+                <div class="card-body">
+                    <h5 class="card-title">Community Outreach</h5>
+                    <p class="card-text">Join our community outreach programs and learn about your rights.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

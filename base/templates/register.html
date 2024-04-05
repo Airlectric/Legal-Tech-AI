@@ -21,7 +21,7 @@
         {% else %}
             <h3 class="text-center mb-3">Register as a Customer/User</h3>
             <!-- Render Customer/User Registration Form -->
-            <form action="{% url 'register_user' %}" method="post" class="form-content">
+            <form action="{% url 'register_customer' %}" method="post" class="form-content">
                 {% csrf_token %}
                 {% for field in form %}
                     <div class="mb-3">

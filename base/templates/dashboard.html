@@ -1,7 +1,7 @@
 {% extends 'main.html' %}
 
 {% block title %}
-Dashboard - Legal Tech
+{{ user_role|title }} Dashboard - Legal Tech
 {% endblock %}
 
 {% block content %}
@@ -10,31 +10,152 @@ Dashboard - Legal Tech
     <!-- Full row for sidebar and content -->
     <div class="row g-0">
         <!-- Collapsible Sidebar -->
-        <nav id="sidebarCollapse" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
-            <!-- Sidebar content -->
-            <div class="position-sticky pt-3 sidebar-sticky">
-
-                <!-- Category and Lawyer Suggestion -->
-                <div class="category-section mt-4">
-                    <h3 class="category-heading">Category of Your Case</h3>
-                    <p class="category-description">Based on your query, the category of your case is <span class="category-name">[Category Name]</span>.</p>
-                    <button type="button" class="btn btn-success contact-lawyer-btn">Contact a Lawyer</button>
-                </div>
-            </div>
-        </nav>
+        <!-- ... existing sidebar content ... -->
 
         <!-- Main Content Area -->
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-            <!-- Dashboard Header -->
-            <div class="dashboard-header py-3">
-                <h1 class="dashboard-heading">Input Your Query or Information</h1>
-                <p class="dashboard-subheading">Unlock the power of AI to access legal information and resources.</p>
+
+            <!-- Conditional Content Based on User Role -->
+            {% if user_role == 'lawyer' %}
+            <!-- Lawyer-specific content -->
+            <div class="lawyer-content">
+                <!DOCTYPE html>
+                <html lang="en">
+
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Lawyer Dashboard</title>
+                    <!-- Bootstrap CSS -->
+                    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css"
+                        rel="stylesheet">
+                </head>
+
+                <body class="bg-light">
+                    <div class="container my-5">
+                        <header class="text-center mb-5">
+                            <h1 class="fw-bold">{{ user_role|title }} Dashboard</h1>
+                            <img src="{{ picture }}" alt="Profile Image" class="rounded-circle"
+                                style="position: absolute; top: 20px; right: 20px; width: 50px; height: 50px;">
+                            <p class="lead">Your cases and tasks at a glance</p>
+                        </header>
+
+                        <section id="cases" class="mb-5">
+                            <h2 class="mb-3">Active Cases</h2>
+                            <div class="list-group">
+                                <!-- List of cases -->
+                                <a href="#"
+                                    class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                    Case #12345 - Smith vs. Doe
+                                    <span class="badge bg-primary rounded-pill">In Progress</span>
+                                </a>
+                                <!-- Repeat for other cases -->
+                            </div>
+                        </section>
+
+                        <section id="tasks" class="mb-5">
+                            <h2 class="mb-3">Upcoming Tasks</h2>
+                            <ul class="list-group">
+                                <!-- List of tasks -->
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Prepare for trial
+                                    <span class="badge bg-warning rounded-pill">Due in 3 days</span>
+                                </li>
+                                <!-- Repeat for other tasks -->
+                            </ul>
+                        </section>
+
+                        <section id="schedule" class="mb-5">
+                            <h2 class="mb-3">Schedule</h2>
+                            <div class="calendar">
+                                <!-- Calendar or schedule view -->
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Bootstrap Bundle with Popper -->
+                    <script
+                        src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
+                </body>
+
+                </html>
+
             </div>
+            {% elif user_role == 'customer' %}
+            <!-- Customer-specific content -->
+            <div class="customer-content">
+
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>{{ name }} Dashboard</title>
+                    <!-- Bootstrap CSS -->
+                    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css" rel="stylesheet">
+                    <!-- Bootstrap Icons CSS -->
+                    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+                    <style>
+                        .profile-img {
+                            width: 50px;
+                            height: 50px;
+                            position: absolute;
+                            top: 10px;
+                            right: 10px;
+                        }
+                       
+                        .card-custom {
+                            margin-top: 100px; 
+                            width: 90%;
+                        }
+                        .search-bar {
+                            position: fixed;
+                            bottom: 10px;
+                            left: 50%;
+                            transform: translateX(-50%);
+                            width: 80%; 
+                        }
+                    </style>
+                </head>
+                <body class="bg-light">
+                    <div class="container py-15">
+                        <a href="#" class="btn btn-md btn-outline-dark mt-3">
+                            <i class="bi bi-telephone-fill"></i> Contact a Lawyer
+                        </a>
+                        <img src="{{ picture }}" alt="Profile Image" class="rounded-circle profile-img">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-12">
+                                <div class="card shadow-lg card-custom ">
+                                    <div class="card-body p-2 rounded-" style="background-color: #35363d;">
+                                        <h2 class="fw-bold text-center mb-2" style="color: #868595;">Welcome, {{ name }}</h2>
+                                        <!-- Content of the card -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-group input-group-lg search-bar shadow-lg ">
+                        <input type="text" class="form-control" placeholder="Enter a prompt here...">
+                        <button class="btn btn-dark" type="button">Go</button>
+                    </div>
+                
+                    <!-- Bootstrap Bundle with Popper -->
+                    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
+                </body>
+                </html>
+                
+
+            </div>
+            {% else %}
+            <!-- Default content for other roles or guests -->
+            <div class="default-content">
+                <p>Welcome! How can we assist you today?</p>
+                <!-- Display general information -->
+            </div>
+            {% endif %}
+
             <!-- Search Bar -->
-            <div class="input-group mb-3 search-bar">
-                <input type="text" class="form-control search-input" placeholder="Search..." aria-label="Search" aria-describedby="button-search">
-                <button class="btn btn-outline-secondary" type="button" id="button-search">Search</button>
-            </div>
+            <!-- ... existing search bar content ... -->
         </main>
     </div>
 </div>

@@ -1,9 +1,9 @@
 from django import forms
-from .models import User, Lawyer
+from .models import Customer, Lawyer
 
-class UserRegistrationForm(forms.ModelForm):
+class CustomerRegistrationForm(forms.ModelForm):
     class Meta:
-        model = User
+        model = Customer
         fields = ['communication_method', 'accessibility_needs', 'ability_to_pay', 'case_history']
 
 class LawyerRegistrationForm(forms.ModelForm):
