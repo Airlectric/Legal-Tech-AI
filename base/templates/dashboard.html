@@ -166,10 +166,53 @@
                             max-height: 150px;
                             /* Maximum height */
                         }
+
+
+                        /* Styling for category section */
+                        .category-section {
+                            position: fixed;
+                            left: 0;
+                            top: 25%;
+                            transform: translateY(-50%);
+                            background-color: #35363d;
+                            color: white;
+                            padding: 10px;
+                            height: auto;
+                            border-top-right-radius: 30px;
+                            border-bottom-right-radius: 30px;
+                            box-shadow: 0 4px 6px rgba(122, 97, 97, 0.1);
+                        }
+
+                        .category-title {
+                            font-size: 1.2rem;
+                            font-weight: bold;
+                            margin-bottom: 20px;
+                        }
+
+                        .contact-lawyer-btn {
+                            border-radius: 20px;
+                            padding: 10px 20px;
+                            background-color: #e94560;
+                            color: white;
+                            font-weight: bold;
+                            border: none;
+                            transition: background-color 0.3s;
+                        }
+
+                        .contact-lawyer-btn:hover {
+                            background-color: #c32847;
+                        }
                     </style>
                 </head>
 
                 <body class="bg-light">
+                    <!-- Category section -->
+                    <div class="category-section">
+                        <div class="category-title ">Category: Legal Advice</div>
+                        <p>Need legal advice?</p>
+                        <button class="contact-lawyer-btn">Contact a Lawyer</button>
+                    </div>
+
                     <div class="container py-3">
                         <div class="row justify-content-center">
                             <div class="col-lg-12">
@@ -179,19 +222,19 @@
                     </div>
                     <div class="container-fluid p-0">
                         <div class="row g-0">
+                            <!-- Sidebar with category and contact button -->
                             <main class="col-md-9 ms-sm-auto col-lg-12 px-md-4">
                                 <div class="customer-content">
                                     <!-- Content of the card -->
                                 </div>
-                        </div>
-                        <!-- Chat container -->
-                        <div id="chatContainer" class="chat-container">
-                            <!-- Welcome -->
-                            <div id="welcomeMessage" class="card shadow-lg card-custom ">
-                                <div class="card-body p-2 " style="background-color: #35363d;">
-                                    <h2 id="welcomeText" class="fw-bold text-center" style="color: #868595;">Welcome to
-                                        AI & Law, {{ name }}</h2>
-                                </div>
+                            </main>
+                            <!-- Chat container -->
+                            <div id="chatContainer" class="chat-container">
+                                <!-- Welcome -->
+                                <div id="welcomeMessage" class="card shadow-lg card-custom ">
+                                    <div class="card-body p-2" style="background-color: #35363d;">
+                                        <h2 id="welcomeText" class="fw-bold text-center" style="color: #868595;">Welcome to AI & Law, {{ name }}</h2>
+                                    </div>
                                 <!-- Additional images card -->
                                 <div class="card-body p-2" style="background-color: #35363d;">
                                     <div class="row">
@@ -214,34 +257,30 @@
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
-
-
+                                <!-- Chat messages will be displayed here -->
+                            </div>
                         </div>
-
-
-                        <!-- Chat messages will be displayed here -->
                     </div>
-                    <button class="btn btn-outline-secondary mb-2" onclick="clearChatHistory()">Clear Chat History</button>
-                    <form id="completionForm" class="mt-2">
-                        {% csrf_token %}
-                        <div class="input-group input-group-md search-bar shadow-md fixed-bottom p-3">
-                            <img src="{{ picture }}" alt="User Image"
-                                class="img-thumbnail rounded-circle d-none d-md-block" style="width: 50px;">
-                            <input type="text" class="form-control" id="prompt" name="prompt"
-                                placeholder="Enter a prompt here...">
-                            <div class="input-group-append">
-                                <button class="btn btn-outline-secondary" type="submit">
-                                    <i class="bi bi-arrow-right-circle-fill"></i>
-                                    <!-- Bootstrap icon for submission -->
-                                </button>
+                    
+                    <!-- Search bar container with fixed-bottom positioning -->
+                    <div class="fixed-bottom">
+                        <button class="btn btn-outline-secondary" onclick="clearChatHistory()">Clear Chat History</button>
+                        <form id="completionForm" class="mt-2">
+                            {% csrf_token %}
+                            <div class="input-group input-group-md search-bar shadow-md p-3">
+                                <img src="{{ picture }}" alt="User Image" class="img-thumbnail rounded-circle d-none d-md-block" style="width: 50px;">
+                                <input type="text" class="form-control" id="prompt" name="prompt" placeholder="Enter a prompt here...">
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary" type="submit">
+                                        <i class="bi bi-arrow-right-circle-fill"></i>
+                                        <!-- Bootstrap icon for submission -->
+                                    </button>
+                                </div>
                             </div>
-                        </div>
-                    </form>
-
-
-                    </form>
+                        </form>
+                    </div>
+                    
             </div>
         </main>
     </div>
@@ -334,8 +373,6 @@
     </div>
 `;
 
-
-
                 appendMessage(message);
                 saveChatToLocalStorage(message);
             })
@@ -358,7 +395,8 @@
     <!-- Display general information -->
 </div>
 {% endif %}
-</main>
-</div>
-</div>
+                                                       </main>
+                                                                                         </div>
+
+   </div>
 {% endblock %}

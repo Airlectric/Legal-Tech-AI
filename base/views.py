@@ -138,9 +138,8 @@ def dashboard(request, user_role=None, user_identifier=None):
 
 
 ## chatbot integration
-# views.py
-from .utils import get_completion
-from .utils import get_legal_category, get_legal_advice
+from .utils import get_legal_category, get_legal_advice,get_completion
+
 
 def collect_messages(prompt, context):
     category = get_legal_category(prompt)
@@ -159,13 +158,70 @@ def generate_completion_view(request):
     if request.method == 'POST':
         prompt = request.POST.get('prompt')
         if prompt:
-            completion = get_completion(prompt)
-            return JsonResponse({'prompt': prompt, 'completion': completion})
+            # Instructions provided to the bot
+            bot_instructions = '''
+            Perform the following actions:
+            1. Summarize the legal issue provided in the prompt.
+            2. Provide legal advice based on the Ghanaian 1992 Constitution.
+            3. Include relevant legal precedents or cases if applicable.
+            4. Use proper HTML tags and Bootstrap styling for formatting.
+            '''
+
+            # Final prompt including user input and bot instructions
+            final_prompt = f'''
+            {bot_instructions}
+            <hr>
+            Legal Issue:
+            <hr>
+            {prompt}
+
+            Source Of Legal Advice:
+            <hr>
+            Legal advice based on the Ghanaian 1992 Constitution. 
+            Referenced relevant articles or sections of the constitution to support advice.
+
+            Additional Details:
+            <hr>
+            <ul>
+                <li>Category of Law: [Specify the specific category of law related to the legal issue]</li>
+                <li>Level of Crime: [If applicable, specify the level of crime involved]</li>
+                <li>Legal Precedents: [If available, cite any relevant legal precedents or cases]</li>
+                <li>Mitigating Factors: [Consider any mitigating factors that may affect the legal advice]</li>
+            </ul>
+
+            Legal Advice:
+            <hr>
+            <ol>
+                <li>Quote the relevant law.</li>
+                <li>Explain how it applies to the situation described in the prompt.</li>
+                <li>Provide additional context or advice if necessary.</li>
+            </ol>
+
+            Your response should be in a conversational and informative style.
+            '''
+
+            # Get completion from OpenAI API
+            completion = get_completion(final_prompt)
+
+            # Format completion with HTML tags and Bootstrap styling
+            formatted_completion = f'''
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-12 col-md-8">
+                        <div class="card ">
+                            <div class="card-body">
+                                <h5 class="card-title">Legal Assistant's Response</h5>
+                                <hr>
+                                {completion}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            '''
+
+            return JsonResponse({'prompt': prompt, 'completion': formatted_completion})
         else:
             return JsonResponse({'error': 'No prompt provided'}, status=400)
     else:
         return JsonResponse({'error': 'Only POST requests are supported'}, status=400)
-
-
-
-    
