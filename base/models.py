@@ -1,26 +1,38 @@
 from django.db import models
+from django.contrib.auth.models import User
 from allauth.socialaccount.models import SocialAccount
+from .constants import legal_categories, AVAILABILITY_CHOICES, FEE_STRUCTURE_CHOICES, CLIENT_PREFERENCES_CHOICES, LANGUAGE_CHOICES, COMMUNICATION_METHOD_CHOICES, BUDGET_CHOICES
 
 class Customer(models.Model):
     google_id = models.CharField(max_length=255, blank=True, null=True)
     email = models.EmailField(blank=True, null=True)
-    communication_method = models.CharField(max_length=50)
-    accessibility_needs = models.TextField()
-    ability_to_pay = models.CharField(max_length=50)
-    case_history = models.TextField()
+    communication_method = models.TextField()
+    budget = models.CharField(max_length=50, choices=BUDGET_CHOICES, null=True)
+    location = models.CharField(max_length=100)  
+    language_preferences = models.TextField()
     registration_complete = models.BooleanField(default=False)
     social_account = models.OneToOneField(SocialAccount, on_delete=models.CASCADE, blank=True, null=True, related_name='customer_social_account')
-
 
 class Lawyer(models.Model):
     google_id = models.CharField(max_length=255, blank=True, null=True)
     email = models.EmailField(blank=True, null=True)
-    legal_specialization = models.CharField(max_length=50)
+    legal_specialization = models.TextField()
+    communication_method = models.TextField( )
     years_experience = models.IntegerField()
-    availability = models.TextField()
-    fee_structure = models.CharField(max_length=100)
-    client_preferences = models.CharField(max_length=100)
+    location = models.CharField(max_length=100)  
+    language_preferences = models.TextField()
+    availability = models.CharField(max_length=100, choices=AVAILABILITY_CHOICES)
+    fee_structure = models.CharField(max_length=100, choices=FEE_STRUCTURE_CHOICES)
+    client_preferences = models.CharField(max_length=100, choices=CLIENT_PREFERENCES_CHOICES)
     certifications = models.CharField(max_length=100)
     registration_complete = models.BooleanField(default=False)
     social_account = models.OneToOneField(SocialAccount, on_delete=models.CASCADE, blank=True, null=True, related_name='lawyer_social_account')
+
+
+class ChatHistory(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    prompt = models.TextField()
+    completion = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
 

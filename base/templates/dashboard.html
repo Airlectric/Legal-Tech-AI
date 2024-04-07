@@ -19,70 +19,97 @@
             <div class="lawyer-content">
                 <!DOCTYPE html>
                 <html lang="en">
-
                 <head>
                     <meta charset="UTF-8">
                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
                     <title>Lawyer Dashboard</title>
                     <!-- Bootstrap CSS -->
-                    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css"
-                        rel="stylesheet">
+                    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css" rel="stylesheet">
                 </head>
-
                 <body class="bg-light">
-                    <div class="container my-5">
-                        <header class="text-center mb-5">
-                            <h1 class="fw-bold">{{ user_role|title }} Dashboard</h1>
-                            <img src="{{ picture }}" alt="Profile Image" class="rounded-circle"
-                                style="position: absolute; top: 20px; right: 20px; width: 50px; height: 50px;">
-                            <p class="lead">Your cases and tasks at a glance</p>
-                        </header>
-
-                        <section id="cases" class="mb-5">
-                            <h2 class="mb-3">Active Cases</h2>
-                            <div class="list-group">
-                                <!-- List of cases -->
-                                <a href="#"
-                                    class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                                    Case #12345 - Smith vs. Doe
-                                    <span class="badge bg-primary rounded-pill">In Progress</span>
-                                </a>
-                                <!-- Repeat for other cases -->
+                    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+                        <div class="container">
+                            <a class="navbar-brand" href="#">Lawyer Dashboard</a>
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                            <div class="collapse navbar-collapse" id="navbarNav">
+                                <ul class="navbar-nav ms-auto">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">Profile</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">Settings</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">Logout</a>
+                                    </li>
+                                </ul>
                             </div>
-                        </section>
-
-                        <section id="tasks" class="mb-5">
-                            <h2 class="mb-3">Upcoming Tasks</h2>
-                            <ul class="list-group">
-                                <!-- List of tasks -->
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    Prepare for trial
-                                    <span class="badge bg-warning rounded-pill">Due in 3 days</span>
-                                </li>
-                                <!-- Repeat for other tasks -->
-                            </ul>
-                        </section>
-
-                        <section id="schedule" class="mb-5">
-                            <h2 class="mb-3">Schedule</h2>
-                            <div class="calendar">
-                                <!-- Calendar or schedule view -->
+                        </div>
+                    </nav>
+                
+                    <div class="container mt-4">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="card mb-4">
+                                    <img src="{{ picture }}" class="card-img-top" alt="Profile Image">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ name|title }}</h5>
+                                        <p class="card-text">Welcome to your dashboard. Here you can manage your matched customers and view notifications.</p>
+                                    </div>
+                                </div>
+                                <div class="list-group">
+                                    <a href="#" class="list-group-item list-group-item-action active" aria-current="true">
+                                        Matched Customers
+                                    </a>
+                                    <a href="#" class="list-group-item list-group-item-action">Notifications</a>
+                                </div>
                             </div>
-                        </section>
+                            <div class="col-md-9">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        Matched Customers
+                                    </div>
+                                    <ul class="list-group list-group-flush">
+                                        {% for customer in matched_customers %}
+                                        <li class="list-group-item">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <img src="{{ customer.picture }}" alt="Customer Image" class="rounded-circle" style="width: 50px; height: 50px;">
+                                                <div class="ms-3">
+                                                    <h6 class="mb-0">{{ customer.name }}</h6>
+                                                    <small class="text-muted">Category: {{ customer.category }}</small>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                                <div class="card">
+                                    <div class="card-header">
+                                        Notifications
+                                    </div>
+                                    <div class="list-group list-group-flush">
+                                        {% for notification in notifications %}
+                                        <a href="#" class="list-group-item list-group-item-action">
+                                            {{ notification.message }}
+                                        </a>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-
+                
                     <!-- Bootstrap Bundle with Popper -->
-                    <script
-                        src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
+                    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
                 </body>
-
                 </html>
-
+                
             </div>
             {% elif user_role == 'customer' %}
             <!-- Customer-specific content -->
             <div class="customer-content">
-
                 <!DOCTYPE html>
                 <html lang="en">
 
@@ -145,7 +172,6 @@
                             /* Adjust size as needed */
                         }
 
-
                         /* Chat styles */
                         .chat-container {
                             max-height: 450px;
@@ -166,7 +192,6 @@
                             max-height: 150px;
                             /* Maximum height */
                         }
-
 
                         /* Styling for category section */
                         .category-section {
@@ -208,10 +233,14 @@
                 <body class="bg-light">
                     <!-- Category section -->
                     <div class="category-section">
-                        <div class="category-title ">Category: Legal Advice</div>
+                        <div class="category-title ">Category: <span id="category"></span></div>
                         <p>Need legal advice?</p>
                         <button class="contact-lawyer-btn">Contact a Lawyer</button>
                     </div>
+
+                    <!-- Display the created date -->
+                    <p>Created at: <span id="created_at"></span></p>
+
 
                     <div class="container py-3">
                         <div class="row justify-content-center">
@@ -233,44 +262,79 @@
                                 <!-- Welcome -->
                                 <div id="welcomeMessage" class="card shadow-lg card-custom ">
                                     <div class="card-body p-2" style="background-color: #35363d;">
-                                        <h2 id="welcomeText" class="fw-bold text-center" style="color: #868595;">Welcome to AI & Law, {{ name }}</h2>
+                                        <h2 id="welcomeText" class="fw-bold text-center" style="color: #868595;">Welcome
+                                            to AI & Law, {{ name }}</h2>
                                     </div>
-                                <!-- Additional images card -->
-                                <div class="card-body p-2" style="background-color: #35363d;">
-                                    <div class="row">
-                                        <div class="col-md-4 mb-3">
-                                            <img src="https://assets-eu-01.kc-usercontent.com/81b3452f-5056-01c8-b2c8-1c901bd27e20/8f56e561-3c00-48e4-a978-fe0dcf2f1ef5/Legal%20services%20page.png?auto=format&q=80&fit=crop&w=1660"
-                                                alt="AI Image" class="img-fluid" style="height: 200px; width: 400px; ">
-                                            <p class="text-center mt-2 text-white">Consultation with lawyers</p>
-                                        </div>
-                                        <div class="col-md-4 mb-3">
-                                            <img src="https://assets-global.website-files.com/5f1dedb17a2f0e053d11f0be/61734338eabf6dc1351c7061_Article_Technology-Competitive-Advantage.jpg"
-                                                alt="Legal Image" class="img-fluid"
-                                                style="height:200px; width: 400px; ">
-                                            <p class="text-center mt-2 text-white ">Legal Tech</p>
-                                        </div>
-                                        <div class="col-md-4 mb-3">
-                                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZA6uwBsGmWvNjRcbQ3jNs9BwxkWKoUMBPqcNJ4WoFzA&s"
-                                                alt="Court Image" class="img-fluid"
-                                                style="height: 200px; width: 400px; ">
-                                            <p class="text-center mt-2 text-white">Legal Advice</p>
+                                    <!-- Additional images card -->
+                                    <div class="card-body p-2" style="background-color: #35363d;">
+                                        <div class="row">
+                                            <div class="col-md-4 mb-3">
+                                                <img src="https://assets-eu-01.kc-usercontent.com/81b3452f-5056-01c8-b2c8-1c901bd27e20/8f56e561-3c00-48e4-a978-fe0dcf2f1ef5/Legal%20services%20page.png?auto=format&q=80&fit=crop&w=1660"
+                                                    alt="AI Image" class="img-fluid"
+                                                    style="height: 200px; width: 400px; ">
+                                                <p class="text-center mt-2 text-white">Consultation with lawyers</p>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <img src="https://assets-global.website-files.com/5f1dedb17a2f0e053d11f0be/61734338eabf6dc1351c7061_Article_Technology-Competitive-Advantage.jpg"
+                                                    alt="Legal Image" class="img-fluid"
+                                                    style="height:200px; width: 400px; ">
+                                                <p class="text-center mt-2 text-white ">Legal Tech</p>
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZA6uwBsGmWvNjRcbQ3jNs9BwxkWKoUMBPqcNJ4WoFzA&s"
+                                                    alt="Court Image" class="img-fluid"
+                                                    style="height: 200px; width: 400px; ">
+                                                <p class="text-center mt-2 text-white">Legal Advice</p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
                                 <!-- Chat messages will be displayed here -->
+                                {% if chat_history %}
+                                {% for message in chat_history %}
+                                <div class="message">
+                                    <!-- User or Bot conversation -->
+                                    <div class="d-flex align-items-start mb-3">
+                                        <div class="me-3">
+                                            <img src="{{ picture }}" alt="User Image"
+                                                class="img-thumbnail rounded-circle" style="width: 50px;">
+                                        </div>
+                                        <div>
+                                            <p><strong>You:</strong></p>
+                                            <p>{{ message.prompt }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-start mb-3">
+                                        <div class="me-3">
+                                            <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/lightning-fill.svg"
+                                                alt="Bot Image" class="img-thumbnail rounded-circle"
+                                                style="width: 50px;">
+                                        </div>
+                                        <div>
+                                            <p><strong>Bot:</strong></p>
+                                            <p>{{ message.completion | safe }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                                {% endif %}
+
+
                             </div>
                         </div>
                     </div>
-                    
+
                     <!-- Search bar container with fixed-bottom positioning -->
                     <div class="fixed-bottom">
-                        <button class="btn btn-outline-secondary" onclick="clearChatHistory()">Clear Chat History</button>
+                        <button class="btn btn-outline-secondary" onclick="clearChatHistory()">Clear Chat
+                            History</button>
                         <form id="completionForm" class="mt-2">
                             {% csrf_token %}
                             <div class="input-group input-group-md search-bar shadow-md p-3">
-                                <img src="{{ picture }}" alt="User Image" class="img-thumbnail rounded-circle d-none d-md-block" style="width: 50px;">
-                                <input type="text" class="form-control" id="prompt" name="prompt" placeholder="Enter a prompt here...">
+                                <img src="{{ picture }}" alt="User Image"
+                                    class="img-thumbnail rounded-circle d-none d-md-block" style="width: 50px;">
+                                <input type="text" class="form-control" id="prompt" name="prompt"
+                                    placeholder="Enter a prompt here...">
                                 <div class="input-group-append">
                                     <button class="btn btn-outline-secondary" type="submit">
                                         <i class="bi bi-arrow-right-circle-fill"></i>
@@ -280,123 +344,113 @@
                             </div>
                         </form>
                     </div>
-                    
+
+                </body>
+                <script>
+                    // Function to update category and other parameters
+                    function updateCategoryAndParameters() {
+                        // Retrieve category and date from the latest chat history
+                        fetch("{% url 'get_latest_chat_history' %}")
+                            .then(response => response.json())
+                            .then(data => {
+                                // Display the category
+                                document.getElementById("category").innerText = data.category;
+                                // Display the created date
+                                document.getElementById("created_at").innerText = data.created_at;
+                            })
+                            .catch(error => console.error('Error:', error));
+                    }
+                
+                    // Load chat history when the page loads
+                    window.onload = function () {
+                        loadChatHistory();
+                        updateCategoryAndParameters(); // Update category and parameters on page load
+                    };
+                
+                    // Function to append message to chat container
+                    function appendMessage(message) {
+                        const chatContainer = document.getElementById("chatContainer");
+                        const messageDiv = document.createElement("div");
+                        messageDiv.classList.add("message");
+                        messageDiv.innerHTML = message;
+                        chatContainer.appendChild(messageDiv);
+                        // Scroll to bottom of chat container
+                        chatContainer.scrollTop = chatContainer.scrollHeight;
+                        // Update category and parameters after appending message
+                        updateCategoryAndParameters();
+                    }
+                
+                    // Function to clear chat history
+                    function clearChatHistory() {
+                        localStorage.clear();
+                        location.reload(); // Reload the page after clearing chat history
+                    }
+                
+                    // Event listener for form submission
+                    document.getElementById("completionForm").addEventListener("submit", function (event) {
+                        event.preventDefault();
+                        const prompt = document.getElementById("prompt").value;
+                        fetch("{% url 'generate_completion' %}", {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                                'X-CSRFToken': '{{ csrf_token }}'
+                            },
+                            body: new URLSearchParams({
+                                prompt: prompt
+                            })
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            document.getElementById("prompt").value = ""; // Clear the prompt field
+                            const message = `
+                                <!-- User and bot conversation -->
+                                <div class="d-flex align-items-start mb-3">
+                                    <!-- User prompt -->
+                                    <div class="me-3">
+                                        <img src="{{ picture }}" alt="User Image" class="img-thumbnail rounded-circle" style="width: 50px;">
+                                    </div>
+                                    <div>
+                                        <p><strong>You:</strong></p>
+                                        <p>${data.prompt}</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-start mb-3">
+                                    <!-- Bot response -->
+                                    <div class="me-3">
+                                        <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/lightning-fill.svg" alt="Bot Icon" class="img-thumbnail" style="width: 50px;">
+                                    </div>
+                                    <div>
+                                        <p><strong>Bot:</strong></p>
+                                        <p>${data.completion}</p>
+                                    </div>
+                                </div>
+                            `;
+                            appendMessage(message);
+                        })
+                        .catch(error => console.error('Error:', error));
+                    });
+                </script>
+                
+
+                <!-- Bootstrap Bundle with Popper -->
+                <script
+                    src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
+
+                </html>
+
+
+
             </div>
+            {% else %}
+            <!-- Default content for other roles or guests -->
+            <div class="default-content">
+                <p>Welcome! How can we assist you today?</p>
+                <!-- Display general information -->
+            </div>
+            {% endif %}
         </main>
     </div>
-</div>
-
-<script>
-    // Function to append message to chat container
-    function appendMessage(message) {
-        const chatContainer = document.getElementById("chatContainer");
-        const messageDiv = document.createElement("div");
-        messageDiv.classList.add("message");
-        messageDiv.innerHTML = message;
-        chatContainer.appendChild(messageDiv);
-        // Scroll to bottom of chat container
-        chatContainer.scrollTop = chatContainer.scrollHeight;
-    }
-
-    // Function to save chat history to local storage
-    function saveChatToLocalStorage(message) {
-        let chatHistory = localStorage.getItem("chatHistory");
-        if (!chatHistory) {
-            chatHistory = [];
-        } else {
-            chatHistory = JSON.parse(chatHistory);
-        }
-        chatHistory.push(message);
-        localStorage.setItem("chatHistory", JSON.stringify(chatHistory));
-    }
-
-    // Function to load chat history from local storage
-    function loadChatHistory() {
-        const chatHistory = localStorage.getItem("chatHistory");
-        if (chatHistory) {
-            const messages = JSON.parse(chatHistory);
-            messages.forEach(message => {
-                appendMessage(message);
-            });
-        }
-    }
-
-    // Load chat history when the page loads
-    window.onload = function () {
-        loadChatHistory();
-    };
-
-    function clearChatHistory() {
-        localStorage.clear();
-        location.reload(); // Reload the page after clearing chat history
-    }
-
-
-    document.getElementById("completionForm").addEventListener("submit", function (event) {
-        event.preventDefault();
-        const prompt = document.getElementById("prompt").value;
-        fetch("{% url 'generate_completion' %}", {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-                'X-CSRFToken': '{{ csrf_token }}'
-            },
-            body: new URLSearchParams({
-                prompt: prompt
-            })
-        })
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById("prompt").value = ""; // Clear the prompt field
-                const message = `
-
-    <!-- User and bot conversation -->
-    <div class="d-flex align-items-start mb-3">
-        <!-- User prompt -->
-        <div class="me-3">
-            <img src="{{ picture }}" alt="User Image" class="img-thumbnail rounded-circle" style="width: 50px;">
-        </div>
-        <div>
-            <p><strong>You:</strong></p>
-            <p>${data.prompt}</p>
-        </div>
-    </div>
-    <div class="d-flex align-items-start mb-3">
-        <!-- Bot response -->
-        <div class="me-3">
-            <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/lightning-fill.svg" alt="Bot Icon" class="img-thumbnail" style="width: 50px;">
-        </div>
-        <div>
-            <p><strong>Bot:</strong></p>
-            <p>${data.completion}</p>
-        </div>
-    </div>
-`;
-
-                appendMessage(message);
-                saveChatToLocalStorage(message);
-            })
-            .catch(error => console.error('Error:', error));
-    });
-</script>
-
-<!-- Bootstrap Bundle with Popper -->
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
-</body>
-
-</html>
-
 
 </div>
-{% else %}
-<!-- Default content for other roles or guests -->
-<div class="default-content">
-    <p>Welcome! How can we assist you today?</p>
-    <!-- Display general information -->
-</div>
-{% endif %}
-                                                       </main>
-                                                                                         </div>
-
-   </div>
 {% endblock %}

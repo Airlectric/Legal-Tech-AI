@@ -12,6 +12,7 @@ urlpatterns = [
     path('register-customer/', views.register_customer, name='register_customer'),
 
     path('generate-completion/', views.generate_completion_view, name='generate_completion'),
+    path('get-latest-chat-history/', views.get_latest_chat_history, name='get_latest_chat_history'),
 
 
 ]

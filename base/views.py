@@ -76,7 +76,11 @@ def register_lawyer(request):
             lawyer = form.save(commit=False)
             lawyer.registration_complete = True  # Set registration_complete to True
             lawyer.save()
+            # Redirect to the dashboard upon successful registration
             return redirect('dashboard', user_role=role, user_identifier=form.instance.google_id)
+        else:
+            # Print form errors to the console
+            print(form.errors)
     else:
         initial_data = {}
         if request.user.is_authenticated and request.user.email:
@@ -84,6 +88,7 @@ def register_lawyer(request):
             initial_data['google_id'] = get_google_id(request.user)
         form = LawyerRegistrationForm(initial=initial_data)
     return render(request, 'register.html', {'form': form, 'role': role})
+
 
 
 def get_google_id(user):
@@ -103,6 +108,8 @@ def logout_view(request):
 
 from django.http import HttpResponseBadRequest
 from allauth.socialaccount.models import SocialAccount
+
+from .models import ChatHistory
 
 @login_required
 def dashboard(request, user_role=None, user_identifier=None):
@@ -129,13 +136,18 @@ def dashboard(request, user_role=None, user_identifier=None):
             'user_identifier': user_identifier,
             **google_params
         }
+        
+        # Fetch chat history for the current user
+        chat_history = ChatHistory.objects.filter(user=request.user)
+
+        # Pass chat history to the dashboard template
+        user_parameters['chat_history'] = chat_history
 
         # Render the dashboard template with the received parameters
         return render(request, 'dashboard.html', user_parameters)
     except SocialAccount.DoesNotExist:
         # Handle case where SocialAccount does not exist
         return HttpResponseBadRequest("SocialAccount does not exist for the user.")
-
 
 ## chatbot integration
 from .utils import get_legal_category, get_legal_advice,get_completion
@@ -152,36 +164,42 @@ def collect_messages(prompt, context):
 
 
 
+from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
+from .models import ChatHistory
+import re
 
+@login_required
 def generate_completion_view(request):
     if request.method == 'POST':
         prompt = request.POST.get('prompt')
         if prompt:
-            # Instructions provided to the bot
-            bot_instructions = '''
-            Perform the following actions:
-            1. Summarize the legal issue provided in the prompt.
-            2. Provide legal advice based on the Ghanaian 1992 Constitution.
-            3. Include relevant legal precedents or cases if applicable.
-            4. Use proper HTML tags and Bootstrap styling for formatting.
-            '''
+
+            legal_categories = f'''
+                "Constitutional Law", "Administrative Law", "Criminal Law", "Civil Law", "International Law",
+                "Commercial Law", "Labor and Employment Law", "Environmental Law", "Intellectual Property Law",
+                "Family Law", "Tax Law", "Real Estate Law", "Healthcare Law", "Banking and Finance Law",
+                "Immigration Law", "Consumer Protection Law", "Contract Law", "Tort Law", "Admiralty and Maritime Law",
+                "Antitrust and Competition Law", "Bankruptcy Law", "Election Law", "Energy Law", "Entertainment Law",
+                "Equity and Trusts Law", "Human Rights Law", "Insurance Law", "Land Use and Zoning Law", "Military Law",
+                "Privacy Law", "Public Health Law", "Public International Law", "Securities Law", "Sports Law",
+                "Technology Law", "Transportation Law", "Urban Planning Law", "Water Law", "Animal Law", "Education Law",
+                "Media Law", "Agricultural Law", "Aviation Law", "Space Law", "Charity Law", "Gaming Law",
+                "Hospitality Law", "International Trade Law", "Religious Law"
+                '''
 
             # Final prompt including user input and bot instructions
-            final_prompt = f'''
-            {bot_instructions}
+            Response_format = f'''
+        
+            <h4>Legal Issue:</h4>Legal Issue: {prompt}
             <hr>
-            Legal Issue:
-            <hr>
-            {prompt}
-
-            Source Of Legal Advice:
-            <hr>
+            
+            <h4>Source Of Legal Advice:</h4>
             Legal advice based on the Ghanaian 1992 Constitution. 
             Referenced relevant articles or sections of the constitution to support advice.
-
-            Additional Details:
+            
             <hr>
+            <h4>Additional Details:</h4>
             <ul>
                 <li>Category of Law: [Specify the specific category of law related to the legal issue]</li>
                 <li>Level of Crime: [If applicable, specify the level of crime involved]</li>
@@ -189,7 +207,7 @@ def generate_completion_view(request):
                 <li>Mitigating Factors: [Consider any mitigating factors that may affect the legal advice]</li>
             </ul>
 
-            Legal Advice:
+             <h4>Legal Advice:</h4>
             <hr>
             <ol>
                 <li>Quote the relevant law.</li>
@@ -197,11 +215,29 @@ def generate_completion_view(request):
                 <li>Provide additional context or advice if necessary.</li>
             </ol>
 
-            Your response should be in a conversational and informative style.
+            
+            '''
+
+             # Instructions provided to the bot
+            bot_instructions = f'''
+            Perform the following actions:
+            1. Summarize the legal issue provided in the prompt in the triple back ticks: ``` {prompt} ```
+            2. Choose a category of law strictly based on this list of laws : {legal_categories}
+            2. Provide legal advice based on the Ghanaian 1992 Constitution for the legal issue.
+            3. Include relevant legal precedents or cases if applicable for the legal issue.
+            4. Your response should be in a conversational and informative style.
+            5. Use proper HTML tags and Bootstrap styling to format your response in the Response_format in the double back ticks: ``{Response_format}``
             '''
 
             # Get completion from OpenAI API
-            completion = get_completion(final_prompt)
+            completion = get_completion(bot_instructions)
+
+            # Save chat history in the database
+            ChatHistory.objects.create(
+                user=request.user,
+                prompt=prompt,
+                completion=completion
+            )
 
             # Format completion with HTML tags and Bootstrap styling
             formatted_completion = f'''
@@ -225,3 +261,25 @@ def generate_completion_view(request):
             return JsonResponse({'error': 'No prompt provided'}, status=400)
     else:
         return JsonResponse({'error': 'Only POST requests are supported'}, status=400)
+
+
+@login_required
+def get_latest_chat_history(request):
+    # Retrieve the most recent chat history entry
+    latest_entry = ChatHistory.objects.latest('created_at')
+    
+    # Extract category of law from the completion
+    category_match = re.search(r'Category of Law: ([\w\s]+)', latest_entry.completion)
+    if category_match:
+        category = category_match.group(1)
+    else:
+        category = "Unknown"
+
+    # Prepare the data to be sent to the page
+    data = {
+        'prompt': latest_entry.prompt,
+        'category': category,
+        'created_at': latest_entry.created_at.strftime("%Y-%m-%d %H:%M:%S")
+    }
+
+    return JsonResponse(data)
