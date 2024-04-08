@@ -283,3 +283,94 @@ def get_latest_chat_history(request):
     }
 
     return JsonResponse(data)
+
+
+from django.core.mail import send_mail
+from django.utils import timezone
+from .matchalgo import get_matched_customers, extract_customer_details, send_match_notification_email
+
+
+
+from django.http import JsonResponse, HttpResponseBadRequest
+from .models import Lawyer, Customer
+from django.core import serializers
+import json
+
+from django.http import JsonResponse
+
+@login_required
+def initiate_matchmaking(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        customer_case_category = data.get('customer_case_category')
+        current_time = data.get('current_time')
+        customer_details = {
+            'customer_name': data.get('customer_name'),
+            'customer_email': data.get('customer_email'),
+            'customer_pic': data.get('customer_pic'),
+            'user_role': data.get('user_role'),
+            'user_identifier': data.get('user_identifier'),
+        }
+
+        # Retrieve customer details from the Customer model
+        try:
+            customer = Customer.objects.get(google_id=data.get('user_identifier'))
+            latest_entry = ChatHistory.objects.latest('created_at')
+            # Include additional customer details
+            customer_details.update({
+                'prompt': latest_entry.prompt,
+                'completion': latest_entry.completion,
+                'communication_method': customer.communication_method,
+                'budget': customer.budget,
+                'location': customer.location,
+                'language_preferences': customer.language_preferences,
+                'registration_complete': customer.registration_complete,
+                # Add more fields as needed
+            })
+
+        except Customer.DoesNotExist:
+            return JsonResponse({'message': 'Customer not found.'}, status=404)
+
+        # Query available lawyers who specialize in the relevant category of law
+        available_lawyers = Lawyer.objects.filter(legal_specialization__icontains=customer_case_category,
+                                                   availability__contains=current_time)
+
+        # Implement matching algorithm to prioritize and select the best-matched lawyer
+        best_matched_lawyer = None
+        max_similarity = 0
+        for lawyer in available_lawyers:
+            # Calculate similarity score between customer details and lawyer preferences
+            similarity_score = calculate_similarity(customer_details, lawyer)
+            if similarity_score > max_similarity:
+                max_similarity = similarity_score
+                best_matched_lawyer = lawyer
+
+        if best_matched_lawyer:
+            # Update lawyer's page with notification
+            update_lawyer_page(best_matched_lawyer, customer_details)
+
+            # Send email notification to the lawyer
+            send_match_notification_email(best_matched_lawyer, customer_details)
+
+            return JsonResponse({'message': 'Matchmaking initiated successfully.'})
+        else:
+            return JsonResponse({'message': 'No matching lawyer found.'}, status=400)
+    else:
+        return JsonResponse({'message': 'Invalid request method.'}, status=405)
+
+
+
+def lawyer_dashboard(request):
+    # Get the logged-in lawyer
+    lawyer = Lawyer.objects.get(user=request.user)  # Assuming you have user authentication
+    
+    # Retrieve matched customers and notifications
+    matched_customers = get_matched_customers(lawyer)
+    notifications = get_notifications(lawyer)
+    
+    context = {
+        'name': lawyer.user.username,  # Assuming the lawyer user has a username
+        'matched_customers': matched_customers,
+        'notifications': notifications,
+    }
+    return render(request, 'lawyer_dashboard.html', context)

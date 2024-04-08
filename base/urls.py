@@ -13,6 +13,8 @@ urlpatterns = [
 
     path('generate-completion/', views.generate_completion_view, name='generate_completion'),
     path('get-latest-chat-history/', views.get_latest_chat_history, name='get_latest_chat_history'),
+    path('lawyer_dashboard/', views.lawyer_dashboard, name='lawyer_dashboard'),
+    path('initiate_matchmaking/', views.initiate_matchmaking, name='initiate_matchmaking'),
 
 
 ]

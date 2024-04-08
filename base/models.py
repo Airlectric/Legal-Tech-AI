@@ -17,7 +17,7 @@ class Lawyer(models.Model):
     google_id = models.CharField(max_length=255, blank=True, null=True)
     email = models.EmailField(blank=True, null=True)
     legal_specialization = models.TextField()
-    communication_method = models.TextField( )
+    communication_method = models.TextField()
     years_experience = models.IntegerField()
     location = models.CharField(max_length=100)  
     language_preferences = models.TextField()
