@@ -51,10 +51,7 @@ def update_lawyer_page(lawyer_uid, customer_details):
             location=customer_details['location'],
             language_preferences=customer_details['language_preferences'],
         )
-         # Print the content of the saved MatchmakingDetails object
-        print("MatchmakingDetails object saved successfully:")
-        print(matchmaking_details.__dict__)
-
+        
 
     except SocialAccount.DoesNotExist:
         # Handle case where SocialAccount does not exist for the lawyer
@@ -122,7 +119,7 @@ def send_match_notification_email(lawyer_uid, customer_details):
         email_body = f"Hi {user.username},\n\nYou have a potential client match:\n\nName: {customer_details['customer_name']}\nCategory of Case: {customer_details['category']}\nBrief Description: {customer_details['prompt']}\n\nUser's Response:\n{completion_text}\n\nPlease check your dashboard for more details.\n\nBest regards,\nThe LegalMatch Team"
 
         # Send email notification
-        send_mail(email_subject, email_body, 'your_email@example.com', [user.email])
+        send_mail(email_subject, email_body, 'agudeydaniel8@gmail.com', [user.email])
     except SocialAccount.DoesNotExist:
         # Handle case where SocialAccount does not exist for the lawyer
         pass

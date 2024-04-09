@@ -361,17 +361,44 @@ def initiate_matchmaking(request):
 
 
 
-def lawyer_dashboard(request):
-    # Get the logged-in lawyer
-    lawyer = Lawyer.objects.get(user=request.user)  # Assuming you have user authentication
+from .models import MatchmakingDetails
+
+def get_matched_customers(request):
+    # Retrieve matched customers for the current user (lawyer)
+    matched_customers = MatchmakingDetails.objects.filter(lawyer=request.user)
     
-    # Retrieve matched customers and notifications
-    matched_customers = get_matched_customers(lawyer)
-    notifications = get_notifications(lawyer)
+    # Serialize matched customers data
+    data = [{
+        'id':customer.id,
+        'customer_name': customer.customer_name,
+        'customer_email': customer.customer_email,
+        'customer_pic': customer.customer_pic,
+        'prompt': customer.prompt,
+        'completion': customer.completion,
+        'communication_method': customer.communication_method,
+        'budget': customer.budget,
+        'location': customer.location,
+        'language_preferences': customer.language_preferences,
+    } for customer in matched_customers]
     
-    context = {
-        'name': lawyer.user.username,  # Assuming the lawyer user has a username
-        'matched_customers': matched_customers,
-        'notifications': notifications,
-    }
-    return render(request, 'lawyer_dashboard.html', context)
+    return JsonResponse(data, safe=False)
+
+
+def customer_details(request, customer_id, prev_url):
+    try:
+        # Retrieve the matched customer details
+        customer = MatchmakingDetails.objects.get(id=customer_id)
+        return render(request, 'customer_details.html', {'customer': customer, 'prev_url': prev_url})
+    except MatchmakingDetails.DoesNotExist:
+        # Handle case where customer is not found
+        return render(request, 'customer_not_found.html')
+
+from django.shortcuts import redirect
+
+def view_matched_customer(request, customer_id):
+    # Retrieve matched customer details
+    customer = MatchmakingDetails.objects.get(id=customer_id)
+    # Get the previous URL from the request object
+    prev_url = request.META.get('HTTP_REFERER', '/')
+    # Redirect to the customer detail page with the previous URL as a parameter
+    return redirect('customer_details', customer_id=customer.id, prev_url=prev_url)

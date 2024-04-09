@@ -19,62 +19,92 @@
             <div class="lawyer-content">
                 <!DOCTYPE html>
                 <html lang="en">
-
+                
                 <head>
                     <meta charset="UTF-8">
                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
                     <title>Lawyer Dashboard</title>
                     <!-- Bootstrap CSS -->
-                    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css"
-                        rel="stylesheet">
+                    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css" rel="stylesheet">
+                    <!-- Font Awesome for icons -->
+                    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+                    <!-- Custom CSS -->
+                    <style>
+                        /* Custom styles for the dashboard */
+                        .navbar-brand {
+                            font-size: 1.5rem;
+                            font-weight: bold;
+                        }
+                
+                        .card-body {
+                            padding: 1.25rem;
+                        }
+                
+                        .card-title {
+                            font-size: 1.25rem;
+                            font-weight: bold;
+                        }
+                
+                        .card-text {
+                            font-size: 1rem;
+                        }
+                
+                        .notification-icon {
+                            position: absolute;
+                            top: 0.5rem;
+                            right: 0.5rem;
+                        }
+                    </style>
                 </head>
-
-                <body class="bg-light">
-                    <!-- Navbar remains unchanged -->
-
+                
+                <body>
+                    <!-- Navbar -->
+                    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+                        <div class="container-fluid">
+                            <a class="navbar-brand" href="#">Lawyer Dashboard</a>
+                            <!-- Notification icon -->
+                            <a class="notification-icon" href="#">
+                                <i class="fas fa-bell text-white"></i>
+                                <!-- Add logic here to show/hide based on new matches -->
+                            </a>
+                        </div>
+                    </nav>
+                
+                    <!-- Main content -->
                     <div class="container mt-4">
                         <div class="row">
+                            <!-- Sidebar -->
                             <div class="col-md-3">
                                 <!-- Lawyer profile card -->
                                 <div class="card mb-4">
                                     <img src="{{ picture }}" class="card-img-top" alt="Profile Image">
                                     <div class="card-body">
                                         <h5 class="card-title">{{ name|title }}</h5>
-                                        <p class="card-text">Welcome to your dashboard. Here you can manage your matched
-                                            customers and view notifications.</p>
+                                        <p class="card-text">Welcome to your dashboard. Here you can manage your matched customers and
+                                            view notifications.</p>
                                     </div>
                                 </div>
                                 <!-- Navigation menu -->
                                 <div class="list-group">
-                                    <a href="#" class="list-group-item list-group-item-action active"
-                                        aria-current="true">
+                                    <a href="#" class="list-group-item list-group-item-action active" aria-current="true">
                                         Matched Customers
                                     </a>
                                     <a href="#" class="list-group-item list-group-item-action">Notifications</a>
                                 </div>
                             </div>
+                
+                            <!-- Main content area -->
                             <div class="col-md-9">
                                 <div class="card mb-4">
                                     <div class="card-header">
                                         Matched Customers
                                     </div>
-                                    <ul class="list-group list-group-flush">
-                                        {% for customer in matched_customers %}
-                                        <li class="list-group-item">
-                                            <div class="d-flex justify-content-between align-items-center">
-                                                <img src="{{ customer.picture }}" alt="Customer Image"
-                                                    class="rounded-circle" style="width: 50px; height: 50px;">
-                                                <div class="ms-3">
-                                                    <h6 class="mb-0">{{ customer.name }}</h6>
-                                                    <small class="text-muted">Category: {{ customer.category }}</small>
-                                                </div>
-                                            </div>
-                                        </li>
-                                        {% endfor %}
-                                    </ul>
+                                    <div id="matched-customers-container" class="row">
+                                        <!-- Matched customers will be dynamically added here -->
+                                    </div>
                                 </div>
                                 <div class="card">
-                                    <div class="card-header">
+                                    <!-- <div class="card-header">
                                         Notifications
                                     </div>
                                     <div class="list-group list-group-flush">
@@ -83,20 +113,85 @@
                                             {{ notification.message }}
                                         </a>
                                         {% endfor %}
-                                    </div>
+                                    </div> -->
                                 </div>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Horizontal bar at the top remains unchanged -->
-
+                
                     <!-- Bootstrap Bundle with Popper -->
-                    <script
-                        src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
+                    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
+                    <!-- Font Awesome for icons -->
+                    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+                    <!-- Custom JavaScript -->
+                    <script>
+                        // Function to fetch matched customers via AJAX
+                        function fetchMatchedCustomers() {
+                            fetch("{% url 'get_matched_customers' %}") // Update with the correct URL
+                                .then(response => response.json())
+                                .then(data => {
+                                    const matchedCustomersContainer = document.getElementById('matched-customers-container');
+                                    // Clear existing content
+                                    matchedCustomersContainer.innerHTML = '';
+                                    // Create styled cards for each matched customer
+                                    data.forEach(customer => {
+                                        const card = document.createElement('div');
+                                        card.classList.add('col-md-4', 'mb-4');
+                
+                                        const cardBody = document.createElement('div');
+                                        cardBody.classList.add('card', 'h-100');
+                
+                                        const img = document.createElement('img');
+                                        img.src = customer.customer_pic;
+                                        img.classList.add('card-img-top', 'rounded-circle');
+                                        cardBody.appendChild(img);
+                
+                                        const cardBodyContent = document.createElement('div');
+                                        cardBodyContent.classList.add('card-body');
+                
+                                        const name = document.createElement('h5');
+                                        name.textContent = customer.customer_name;
+                                        name.classList.add('card-title');
+                                        cardBodyContent.appendChild(name);
+                
+                                        const prompt = document.createElement('p');
+                                        prompt.textContent = `Legal issue: ${customer.prompt}`;
+                                        prompt.classList.add('card-text');
+                                        cardBodyContent.appendChild(prompt);
+                
+                                        const location = document.createElement('p');
+                                        location.textContent = `Location: ${customer.location}`;
+                                        location.classList.add('card-text');
+                                        cardBodyContent.appendChild(location);
+                
+                                        // Add more customer information as needed
+                
+                                        cardBody.appendChild(cardBodyContent);
+                                        card.appendChild(cardBody);
+                
+                                        // "View More" button
+                                        const viewMoreBtn = document.createElement('a');
+                                        viewMoreBtn.href = `/customer-details/${customer.id}/${encodeURIComponent(window.location.pathname)}`; // Update with correct URL
+                                        viewMoreBtn.textContent = 'View More';
+                                        viewMoreBtn.classList.add('btn', 'btn-primary', 'mt-2');
+                                        cardBodyContent.appendChild(viewMoreBtn);
+                
+                                        cardBody.appendChild(cardBodyContent);
+                                        card.appendChild(cardBody);
+                
+                                        matchedCustomersContainer.appendChild(card);
+                                    });
+                                })
+                                .catch(error => console.error('Error fetching matched customers:', error));
+                        }
+                
+                        // Fetch matched customers when the page loads
+                        document.addEventListener('DOMContentLoaded', fetchMatchedCustomers);
+                    </script>
                 </body>
-
+                
                 </html>
+                
 
 
             </div>
@@ -432,10 +527,10 @@
                         const currentTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
                         const picture = "{{picture}}"
                         const customerName = "{{ name }}"
-                        const customerEmail ="{{ email }}"
+                        const customerEmail = "{{ email }}"
                         const userRole = "{{ user_role }}"; // Access user role from the Django template
                         const userIdentifier = "{{ user_identifier }}"; // Access user identifier from the Django template
-                    
+
                         // Send AJAX request to initiate matchmaking
                         fetch("/initiate_matchmaking/", {
                             method: 'POST',
@@ -468,7 +563,7 @@
                                 alert("Error initiating matchmaking. Please try again later.");
                             });
                     });
-                    
+
                     // Function to get CSRF token from cookies
                     function getCookie(name) {
                         let cookieValue = null;
