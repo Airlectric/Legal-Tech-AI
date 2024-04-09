@@ -1,6 +1,7 @@
 from django.core.mail import send_mail
 from django.utils import timezone
-from .models import Lawyer, Customer, ChatHistory
+from .models import Lawyer, Customer, MatchmakingDetails
+from allauth.socialaccount.models import SocialAccount
 
 
 
@@ -22,15 +23,45 @@ def calculate_similarity(customer_details, lawyer):
     
     return similarity_score
 
-def update_lawyer_page(lawyer, customer_details):
-    # Create a new chat history entry for the lawyer
-    ChatHistory.objects.create(
-        user=lawyer.user,  # Assuming there's a User associated with the Lawyer model
-        prompt=f"New client match: {customer_details['name']}",
-        completion=f"Category of Law: {customer_details['category']}\nBrief Description: {customer_details['description']}"
-    )
-    
-    # You can further update the lawyer's page based on your application's design and requirements
+from .models import Lawyer  # Import the Lawyer model
+
+import logging
+
+# Define a logger
+logger = logging.getLogger(__name__)
+
+def update_lawyer_page(lawyer_uid, customer_details):
+    try:
+        # Retrieve the SocialAccount object associated with the Google UID
+        social_account = SocialAccount.objects.get(uid=lawyer_uid, provider='google')
+        
+        # Extract the associated User object
+        user = social_account.user
+
+        # Create a new matchmaking details entry for the lawyer
+        MatchmakingDetails.objects.create(
+            lawyer=user,
+            customer_name=customer_details['customer_name'],
+            customer_email=customer_details['customer_email'],
+            customer_pic=customer_details['customer_pic'],
+            prompt=customer_details['prompt'],
+            completion=customer_details['completion'],
+            communication_method=customer_details['communication_method'],
+            budget=customer_details['budget'],
+            location=customer_details['location'],
+            language_preferences=customer_details['language_preferences'],
+        )
+         # Print the content of the saved MatchmakingDetails object
+        print("MatchmakingDetails object saved successfully:")
+        print(matchmaking_details.__dict__)
+
+
+    except SocialAccount.DoesNotExist:
+        # Handle case where SocialAccount does not exist for the lawyer
+        logger.error("SocialAccount does not exist for the lawyer with UID %s", lawyer_uid)
+    except Exception as e:
+        # Log any other exceptions that occur
+        logger.error("An error occurred while updating lawyer page: %s", str(e))
 
 
 # def send_match_notification_email(lawyer, customer_details):
@@ -73,10 +104,26 @@ def extract_customer_details(chat_entry):
     }
     return customer_details
 
-def send_match_notification_email(lawyer, customer_details):
-    # Construct email content
-    email_subject = "New Potential Client Match"
-    email_body = f"Hi {lawyer.user.username},\n\nYou have a potential client match:\n\nName: {customer_details['name']}\nCategory of Case: {customer_details['category']}\nBrief Description: {customer_details['description']}\n\nPlease check your dashboard for more details.\n\nBest regards,\nThe LegalMatch Team"
+import html2text
 
-    # Send email notification
-    send_mail(email_subject, email_body, 'your_email@example.com', [lawyer.user.email])
+def send_match_notification_email(lawyer_uid, customer_details):
+    try:
+        # Retrieve the SocialAccount object associated with the Google UID
+        social_account = SocialAccount.objects.get(uid=lawyer_uid, provider='google')
+        
+        # Extract the associated User object
+        user = social_account.user
+        
+        # Convert HTML completion to plain text
+        completion_text = html2text.html2text(customer_details['completion'])
+        
+        # Construct email content
+        email_subject = "New Potential Client Match"
+        email_body = f"Hi {user.username},\n\nYou have a potential client match:\n\nName: {customer_details['customer_name']}\nCategory of Case: {customer_details['category']}\nBrief Description: {customer_details['prompt']}\n\nUser's Response:\n{completion_text}\n\nPlease check your dashboard for more details.\n\nBest regards,\nThe LegalMatch Team"
+
+        # Send email notification
+        send_mail(email_subject, email_body, 'your_email@example.com', [user.email])
+    except SocialAccount.DoesNotExist:
+        # Handle case where SocialAccount does not exist for the lawyer
+        pass
+

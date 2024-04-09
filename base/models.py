@@ -36,3 +36,17 @@ class ChatHistory(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
 
+class MatchmakingDetails(models.Model):
+    lawyer = models.ForeignKey(User, on_delete=models.CASCADE, related_name='matchmaking_details')
+    customer_name = models.CharField(max_length=255)
+    customer_email = models.EmailField()
+    customer_pic = models.URLField()
+    prompt = models.TextField()
+    completion = models.TextField()
+    communication_method = models.TextField()
+    budget = models.CharField(max_length=50)
+    location = models.CharField(max_length=100)
+    language_preferences = models.TextField()
+
+
+

@@ -287,7 +287,7 @@ def get_latest_chat_history(request):
 
 from django.core.mail import send_mail
 from django.utils import timezone
-from .matchalgo import get_matched_customers, extract_customer_details, send_match_notification_email
+from .matchalgo import get_matched_customers, extract_customer_details, send_match_notification_email,calculate_similarity,update_lawyer_page
 
 
 
@@ -310,6 +310,7 @@ def initiate_matchmaking(request):
             'customer_pic': data.get('customer_pic'),
             'user_role': data.get('user_role'),
             'user_identifier': data.get('user_identifier'),
+            'category': data.get('customer_case_category'),
         }
 
         # Retrieve customer details from the Customer model
@@ -332,8 +333,7 @@ def initiate_matchmaking(request):
             return JsonResponse({'message': 'Customer not found.'}, status=404)
 
         # Query available lawyers who specialize in the relevant category of law
-        available_lawyers = Lawyer.objects.filter(legal_specialization__icontains=customer_case_category,
-                                                   availability__contains=current_time)
+        available_lawyers = Lawyer.objects.filter(legal_specialization__icontains=customer_case_category)
 
         # Implement matching algorithm to prioritize and select the best-matched lawyer
         best_matched_lawyer = None
@@ -347,10 +347,11 @@ def initiate_matchmaking(request):
 
         if best_matched_lawyer:
             # Update lawyer's page with notification
-            update_lawyer_page(best_matched_lawyer, customer_details)
+            print(best_matched_lawyer.google_id)
+            update_lawyer_page(best_matched_lawyer.google_id, customer_details)
 
             # Send email notification to the lawyer
-            send_match_notification_email(best_matched_lawyer, customer_details)
+            send_match_notification_email(best_matched_lawyer.google_id, customer_details)
 
             return JsonResponse({'message': 'Matchmaking initiated successfully.'})
         else:
