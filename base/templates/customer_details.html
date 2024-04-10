@@ -64,14 +64,11 @@ LegalTech for All: Empowering Access to Justice with AI in Ghana
                 <img src="{{ customer.customer_pic }}" alt="Profile Picture" class="profile-pic">
                 <!-- Display customer details dynamically -->
                 <p class="card-text"><i class="fas fa-user"></i> <strong>Name:</strong> {{ customer.customer_name }}</p>
-                <p class="card-text"><i class="fas fa-envelope"></i> <strong>Email:</strong> {{ customer.customer_email
-                    }}</p>
-                <p class="card-text"><i class="fas fa-map-marker-alt"></i> <strong>Location:</strong> {{
-                    customer.location }}</p>
+                <p class="card-text"><i class="fas fa-envelope"></i> <strong>Email:</strong> {{ customer.customer_email }}</p>
+                <p class="card-text"><i class="fas fa-map-marker-alt"></i> <strong>Location:</strong> {{customer.location }}</p>
                 <p class="card-text"><i class="fas fa-dollar-sign"></i> <strong>Budget:</strong> {{ customer.budget }}
                 </p>
-                <p class="card-text"><i class="fas fa-comment-alt"></i> <strong>Communication Method:</strong> {{
-                    customer.communication_method }}</p>
+                <p class="card-text"><i class="fas fa-comment-alt"></i> <strong>Communication Method:</strong> {{customer.communication_method }}</p>
                 <!-- Add more details as needed -->
                 <p class="card-text"><i class="fas fa-lightbulb"></i> <strong>Prompt:</strong></p>
                 <p class="card-text">{{ customer.prompt }}</p>
