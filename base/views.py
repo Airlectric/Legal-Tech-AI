@@ -355,7 +355,7 @@ def initiate_matchmaking(request):
 
             return JsonResponse({'message': 'Matchmaking initiated successfully.'})
         else:
-            return JsonResponse({'message': 'No matching lawyer found.'}, status=400)
+            return JsonResponse({'message': 'No matching lawyer found.'}, status=404)
     else:
         return JsonResponse({'message': 'Invalid request method.'}, status=405)
 
