@@ -17,6 +17,8 @@ urlpatterns = [
     path('initiate_matchmaking/', views.initiate_matchmaking, name='initiate_matchmaking'),
     
     path('customer-details/<int:customer_id>/<path:prev_url>/', views.customer_details, name='customer_details'),
+    path('update-notification-count/', views.update_notification_count, name='update_notification_count'),
+    path('lawyer-details/<int:lawyer_id>/', views.lawyer_details, name='lawyer_details'),
 
 
 ]

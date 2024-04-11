@@ -1,0 +1,97 @@
+{% extends 'main.html' %}
+
+{% block title %}
+LegalTech for All: Empowering Access to Justice with AI in Ghana
+{% endblock %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Details</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .card {
+            margin-bottom: 20px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Lawyer Details</h5>
+            <!-- Display lawyer profile picture if available -->
+            {% if lawyer.picture %}
+            <!-- Display customer profile picture -->
+            <img src="{{ lawyer.picture }}" alt="Profile Picture" class="profile-pic">
+            {% endif %}
+            <!-- Display lawyer details dynamically -->
+            <p class="card-text"><i class="fas fa-user"></i> <strong>Name:</strong> {{ lawyer.name }}</p>
+            <p class="card-text"><i class="fas fa-envelope"></i> <strong>Email:</strong> {{ lawyer.email }}</p>
+            <p class="card-text"><i class="fas fa-map-marker-alt"></i> <strong>Location:</strong> {{ lawyer.location }}</p>
+            <p class="card-text"><i class="fas fa-comments"></i> <strong>Communication Method:</strong> {{ lawyer.communication_method }}</p>
+            <p class="card-text"><i class="fas fa-chart-line"></i> <strong>Years of Experience:</strong> {{ lawyer.years_experience }}</p>
+            <p class="card-text"><i class="fas fa-language"></i> <strong>Language Preferences:</strong> {{ lawyer.language_preferences }}</p>
+            <p class="card-text"><i class="fas fa-calendar-alt"></i> <strong>Availability:</strong> {{ lawyer.availability }}</p>
+            <p class="card-text"><i class="fas fa-dollar-sign"></i> <strong>Fee Structure:</strong> {{ lawyer.fee_structure }}</p>
+            <p class="card-text"><i class="fas fa-user-check"></i> <strong>Client Preferences:</strong> {{ lawyer.client_preferences }}</p>
+            <p class="card-text"><i class="fas fa-certificate"></i> <strong>Certifications:</strong> {{ lawyer.certifications }}</p>
+            <!-- Add more details as needed -->
+            <p class="card-text"><i class="fas fa-user-check"></i> <strong>Registration Complete:</strong> {% if lawyer.registration_complete %} Yes {% else %} No {% endif %}</p>
+            <!-- Render additional lawyer details here -->
+        </div>
+    </div>
+    <!-- Back button to return to the previous page -->
+</div>
+
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+</body>
+
+</html>
+
+
+{% endblock %}

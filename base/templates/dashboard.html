@@ -206,7 +206,7 @@
 
                                 const img = document.createElement('img');
                                 img.src = customer.customer_pic;
-                                img.classList.add('card-img-top', 'mx-auto', 'd-block', 'rounded-circle', 'client-image'); // Added custom class
+                                img.classList.add('card-img-top', 'mx-auto', 'd-block', 'rounded-circle', 'client-image');
                                 cardBody.appendChild(img);
 
                                 const cardBodyContent = document.createElement('div');
@@ -219,7 +219,7 @@
 
                                 const prompt = document.createElement('p');
                                 prompt.textContent = `Legal issue: ${customer.prompt}`;
-                                prompt.classList.add('card-text', 'legal-issue-text'); // Added custom class for truncation
+                                prompt.classList.add('card-text', 'legal-issue-text');
                                 cardBodyContent.appendChild(prompt);
 
                                 const location = document.createElement('p');
@@ -227,36 +227,78 @@
                                 location.classList.add('card-text');
                                 cardBodyContent.appendChild(location);
 
-                                // "View More" button with styling
                                 const viewMoreBtn = document.createElement('a');
-                                viewMoreBtn.href = `/customer-details/${customer.id}/${encodeURIComponent(window.location.pathname)}`; // Update with correct URL
+                                viewMoreBtn.href = `/customer-details/${customer.id}/${encodeURIComponent(window.location.pathname)}`;
                                 viewMoreBtn.textContent = 'View More';
-                                viewMoreBtn.classList.add('btn', 'btn-primary', 'mt-2', 'mb-2'); // Styled button
+                                viewMoreBtn.classList.add('btn', 'btn-primary', 'mt-2', 'mb-2');
                                 cardBodyContent.appendChild(viewMoreBtn);
 
                                 cardBody.appendChild(cardBodyContent);
                                 card.appendChild(cardBody);
 
-                                matchedCustomersContainer.appendChild(card);
+                                // Add event listener to the "View More" button
+                                viewMoreBtn.addEventListener('click', function () {
+                                    // Send a JSON message with action: decrement
+                                    sendDecrementRequest();
+                                });
+
+                                // Insert the new client card at the beginning of the container
+                                matchedCustomersContainer.insertBefore(card, matchedCustomersContainer.firstChild);
                             });
                         })
                         .catch(error => console.error('Error fetching matched customers:', error));
+
+                    // Fetch the current notification count from the database
+                    fetch(`{% url 'update_notification_count' %}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': '{{ csrf_token }}' // Include CSRF token from Django template
+                        },
+                        body: JSON.stringify({ action: 'fetch' })
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                updateNotificationBadge(data.count); // Update the badge with the fetched count
+                            } else {
+                                console.error('Failed to fetch notification count:', data.error);
+                            }
+                        })
+                        .catch(error => console.error('Error fetching notification count:', error));
+                }
+
+                // Function to send a JSON message with action: decrement
+                function sendDecrementRequest() {
+                    fetch(`{% url 'update_notification_count' %}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': '{{ csrf_token }}' // Include CSRF token from Django template
+                        },
+                        body: JSON.stringify({ action: 'decrement' })
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (!data.success) {
+                                console.error('Failed to send decrement request:', data.error);
+                            }
+                        })
+                        .catch(error => console.error('Error sending decrement request:', error));
                 }
 
                 // Function to update the notification badge
-                function updateNotificationBadge(increment) {
+                function updateNotificationBadge(count) {
                     const badge = document.querySelector('.notification-badge');
-                    const currentCount = parseInt(badge.textContent, 10) || 0; // Ensure it's a number
-                    const newCount = currentCount + increment;
-                    badge.textContent = newCount > 0 ? newCount : 0; // Ensure the count does not go below zero
+                    badge.textContent = count > 0 ? count : 0; // Ensure the count does not go below zero
                 }
 
-                // Initialize the badge with a value
-                updateNotificationBadge(0);
-
-                // Fetch matched customers when the page loads
+                // Fetch matched customers and notification count when the page loads
                 document.addEventListener('DOMContentLoaded', fetchMatchedCustomers);
             </script>
+
+
+
 
         </body>
 
@@ -457,8 +499,13 @@
             <div class="category-section d-none">
                 <div class="category-title">Category: <span id="category"></span></div>
                 <p>Created at: <span id="created_at"></span></p>
-                <button id="contactLawyerBtn" class="contact-lawyer-btn">Contact a Lawyer</button>
+                <a id="lawyer-details-link" class="btn btn-primary">View Lawyer Details</a>
+                <button id="contactLawyerBtn" class="contact-lawyer-btn btn-dark btn-sm">Contact a Lawyer</button>
+                <!-- Inside 'matched_lawyer.html' template -->
+               
             </div>
+
+        
 
 
             <div class="container py-3">
@@ -671,7 +718,7 @@
 
 
 
-
+            let responseData = null; 
             document.getElementById("contactLawyerBtn").addEventListener("click", function () {
                 // Fetch customer case category, current time, and other details
                 const customerCaseCategory = document.getElementById("category").innerText;
@@ -708,6 +755,7 @@
                     })
                     .then(data => {
                         alert(data.message); // Display success message
+                        responseData = data;  // Store the response data globally
                     })
                     .catch(error => {
                         console.error('Error:', error);
@@ -730,6 +778,18 @@
                 }
                 return cookieValue;
             }
+            
+            document.getElementById('lawyer-details-link').addEventListener('click', function () {
+                // Assuming 'data' is already available from the previous response
+                if (responseData && responseData.matchmaking_successful) {
+                    // Redirect to the lawyer details page with the lawyer's ID
+                    window.location.href = '/lawyer-details/' + responseData.lawyer_id + '/';
+
+                } else {
+                    alert('No matching lawyer found.');
+                }
+            });
+            
         </script>
 
 

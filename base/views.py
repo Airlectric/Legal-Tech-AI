@@ -294,6 +294,8 @@ from .matchalgo import get_matched_customers, extract_customer_details, send_mat
 from django.http import JsonResponse, HttpResponseBadRequest
 from .models import Lawyer, Customer
 from django.core import serializers
+from django.test import RequestFactory
+from django.shortcuts import get_object_or_404
 import json
 
 from django.http import JsonResponse
@@ -353,12 +355,20 @@ def initiate_matchmaking(request):
             # Send email notification to the lawyer
             send_match_notification_email(best_matched_lawyer.google_id, customer_details)
 
-            return JsonResponse({'message': 'Matchmaking initiated successfully.'})
+              # Fetch current notification count from the database
+            notification = get_object_or_404(Notification, pk=1)
+            current_count = notification.count
+
+            # Increment the notification count
+            notification.count = current_count + 1
+            notification.save()
+
+            # Return JSON response with lawyer's ID and matchmaking success message
+            return JsonResponse({'lawyer_id': best_matched_lawyer.id, 'matchmaking_successful': True})
         else:
             return JsonResponse({'message': 'No matching lawyer found.'}, status=404)
     else:
         return JsonResponse({'message': 'Invalid request method.'}, status=405)
-
 
 
 from .models import MatchmakingDetails
@@ -402,3 +412,77 @@ def view_matched_customer(request, customer_id):
     prev_url = request.META.get('HTTP_REFERER', '/')
     # Redirect to the customer detail page with the previous URL as a parameter
     return redirect('customer_details', customer_id=customer.id, prev_url=prev_url)
+
+
+# views.py
+
+from django.shortcuts import render
+from .models import Lawyer
+
+from allauth.socialaccount.models import SocialAccount
+from django.contrib.auth.models import User
+
+from allauth.socialaccount.models import SocialAccount
+from django.contrib.auth.models import User
+
+def lawyer_details(request, lawyer_id):
+    try:
+        lawyer = Lawyer.objects.get(pk=lawyer_id)
+    except Lawyer.DoesNotExist:
+        return HttpResponseNotFound("Lawyer not found")
+
+    try:
+        social_account = SocialAccount.objects.get(uid=lawyer.google_id, provider='google')
+        user = social_account.user
+        picture_url = social_account.extra_data.get('picture')
+        # Concatenate given_name and family_name to get full name
+        full_name = social_account.extra_data.get('given_name', '') + ' ' + social_account.extra_data.get('family_name', '')
+        # Update lawyer's name and picture with user information
+        lawyer.name = full_name
+        lawyer.picture = picture_url
+    except SocialAccount.DoesNotExist:
+        picture_url = None
+
+    context = {'lawyer': lawyer}
+    return render(request, 'lawyer_details.html', context)
+
+
+
+
+
+
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+from .models import Notification
+import json
+
+
+def update_notification_count(request):
+    try:
+        data = json.loads(request.body)
+        action = data.get('action')
+    except json.JSONDecodeError:
+        return JsonResponse({'success': False, 'error': 'Invalid JSON data'})
+
+    if action == 'fetch':
+        try:
+            notification = Notification.objects.get(pk=1)
+            count = notification.count
+            return JsonResponse({'success': True, 'count': count})
+        except Notification.DoesNotExist:
+            return JsonResponse({'success': False, 'error': 'Notification not found'})
+
+    elif action == 'decrement':
+        try:
+            notification = Notification.objects.get(pk=1)
+            notification.count -= 1
+            notification.save()
+            return JsonResponse({'success': True, 'count': notification.count})
+        except Notification.DoesNotExist:
+            return JsonResponse({'success': False, 'error': 'Notification not found'})
+
+    else:
+        return JsonResponse({'success': False, 'error': 'Invalid action'})
+
+

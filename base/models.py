@@ -50,3 +50,8 @@ class MatchmakingDetails(models.Model):
 
 
 
+class Notification(models.Model):
+    count = models.IntegerField(default=0)
+
+
+
