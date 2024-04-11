@@ -502,10 +502,10 @@
                 <a id="lawyer-details-link" class="btn btn-primary">View Lawyer Details</a>
                 <button id="contactLawyerBtn" class="contact-lawyer-btn btn-dark btn-sm">Contact a Lawyer</button>
                 <!-- Inside 'matched_lawyer.html' template -->
-               
+
             </div>
 
-        
+
 
 
             <div class="container py-3">
@@ -572,9 +572,15 @@
                                     <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/lightning-fill.svg"
                                         alt="Bot Image" class="img-thumbnail rounded-circle" style="width: 50px;">
                                 </div>
-                                <div>
-                                    <p><strong>Bot:</strong></p>
-                                    <p>{{ message.completion | safe }}</p>
+                                <div class="card ">
+                                    <div class="card-body">
+                                        <p><strong>Bot:</strong></p>
+                                        <p>{{ message.completion | safe }}</p>
+                                    </div>
+                                    <button class="btn btn-danger btn-sm delete-chat-btn" data-chat-id="{{ message.id }}" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete this chat">
+                                        <i class="bi bi-trash"></i> <!-- Bootstrap Icons -->
+                                    </button>
+                                    
                                 </div>
                             </div>
                         </div>
@@ -588,8 +594,11 @@
 
             <!-- Search bar container with fixed-bottom positioning -->
             <div class="fixed-bottom">
-                <button class="btn btn-outline-secondary" onclick="clearChatHistory()">Clear Chat
-                    History</button>
+                <button class="btn btn-danger" id="deleteAllChatHistoryBtn" data-bs-toggle="tooltip"
+                data-bs-placement="top" title="Delete All Chat History">
+                <i class="bi bi-trash"></i> <!-- Trash Can Icon -->
+                <i class="bi bi-exclamation-triangle-fill"></i> <!-- Warning Sign -->
+            </button>
                 <form id="completionForm" class="mt-2">
                     {% csrf_token %}
                     <div class="input-group input-group-md search-bar shadow-md p-3">
@@ -716,9 +725,21 @@
                 event.stopPropagation();
             });
 
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            })
 
 
-            let responseData = null; 
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            })
+
+
+
+
+            let responseData = null;
             document.getElementById("contactLawyerBtn").addEventListener("click", function () {
                 // Fetch customer case category, current time, and other details
                 const customerCaseCategory = document.getElementById("category").innerText;
@@ -778,7 +799,7 @@
                 }
                 return cookieValue;
             }
-            
+
             document.getElementById('lawyer-details-link').addEventListener('click', function () {
                 // Assuming 'data' is already available from the previous response
                 if (responseData && responseData.matchmaking_successful) {
@@ -789,7 +810,60 @@
                     alert('No matching lawyer found.');
                 }
             });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelectorAll('.delete-chat-btn').forEach(function(btn) {
+                    btn.addEventListener('click', function(event) {
+                        event.preventDefault();
+                        const chatId = this.getAttribute('data-chat-id');
+                        if (confirm('Are you sure you want to delete this chat message?')) {
+                            // Proceed with deletion
+                            fetch(`/delete_individual_chat/`, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRFToken': '{{ csrf_token }}'
+                                },
+                                body: JSON.stringify({ chat_id: chatId })
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    this.closest('.message').remove();
+                                } else {
+                                    alert('Failed to delete chat.');
+                                }
+                            })
+                            .catch(error => console.error('Error:', error));
+                        }
+                    });
+                });
+            });
+
+            document.getElementById('deleteAllChatHistoryBtn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to delete all chat history? This action cannot be undone.')) {
+                    fetch(`/delete_all_chat_history/`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': '{{ csrf_token }}'
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Clear the chat container
+                            document.getElementById('chatContainer').innerHTML = '';
+                        } else {
+                            alert('Failed to delete all chat history.');
+                        }
+                    })
+                    .catch(error => console.error('Error:', error));
+                }
+            });
             
+            
+
         </script>
 
 

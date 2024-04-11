@@ -19,6 +19,11 @@ urlpatterns = [
     path('customer-details/<int:customer_id>/<path:prev_url>/', views.customer_details, name='customer_details'),
     path('update-notification-count/', views.update_notification_count, name='update_notification_count'),
     path('lawyer-details/<int:lawyer_id>/', views.lawyer_details, name='lawyer_details'),
+    path('delete_individual_chat/', views.delete_individual_chat, name='delete_individual_chat'),
+    path('delete_all_chat_history/', views.delete_all_chat_history, name='delete_all_chat_history'),
+
+    path('delete_client/', views.delete_client, name='delete_client'),
+    path('delete_all_clients/', views.delete_all_clients, name='delete_all_clients'),
 
 
 ]

@@ -486,3 +486,49 @@ def update_notification_count(request):
         return JsonResponse({'success': False, 'error': 'Invalid action'})
 
 
+
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.http import QueryDict
+from django.views.decorators.http import require_POST
+from .models import ChatHistory
+
+@csrf_exempt
+@require_POST
+def delete_individual_chat(request):
+    try:
+        data = json.loads(request.body)
+        chat_id = data.get('chat_id')
+        ChatHistory.objects.filter(id=chat_id).delete()
+        return JsonResponse({'success': True})
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)})
+
+@csrf_exempt
+@require_POST
+def delete_all_chat_history(request):
+    try:
+        ChatHistory.objects.all().delete()
+        return JsonResponse({'success': True})
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)})
+
+@csrf_exempt
+@require_POST
+def delete_client(request):
+    try:
+        data = json.loads(request.body)
+        chat_id = data.get('chat_id')
+        MatchmakingDetails.objects.filter(id=chat_id).delete()
+        return JsonResponse({'success': True})
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)})
+
+@csrf_exempt
+@require_POST
+def delete_all_clients(request):
+    try:
+       MatchmakingDetails.objects.all().delete()
+        return JsonResponse({'success': True})
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)})
