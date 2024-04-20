@@ -8,7 +8,7 @@ class CustomerRegistrationForm(forms.ModelForm):
 
     class Meta:
         model = Customer
-        fields =fields = ['communication_method', 'budget', 'location', 'language_preferences']
+        fields =fields = ['communication_method', 'phone_number','budget', 'location', 'language_preferences']
         widgets = {
             'budget': forms.Select(choices=BUDGET_CHOICES),
         }
@@ -21,7 +21,7 @@ class LawyerRegistrationForm(forms.ModelForm):
 
     class Meta:
         model = Lawyer
-        fields =  ['legal_specialization', 'communication_method', 'years_experience', 'location', 'language_preferences', 'availability', 'fee_structure', 'client_preferences', 'certifications']
+        fields =  ['legal_specialization', 'communication_method', 'phone_number','years_experience', 'location', 'language_preferences', 'availability', 'fee_structure', 'client_preferences', 'certifications']
         widgets = {
             'availability': forms.Select(choices=AVAILABILITY_CHOICES),
             'fee_structure': forms.Select(choices=FEE_STRUCTURE_CHOICES),

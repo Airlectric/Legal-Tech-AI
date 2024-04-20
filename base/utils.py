@@ -5,6 +5,7 @@ from openai import OpenAI
 # Load environment variables from .env file
 load_dotenv()
 
+
 # Create an instance of the OpenAI class
 client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
 

@@ -1,11 +1,40 @@
-from django.shortcuts import render, redirect
+from django.http import JsonResponse, HttpResponseBadRequest
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import logout
-from .forms import CustomerRegistrationForm, LawyerRegistrationForm
-from allauth.socialaccount.models import SocialAccount
-from .models import Customer, Lawyer
-from django.http import HttpResponseBadRequest
+from django.core.mail import send_mail
 from django.urls import reverse
+from django.utils import timezone
+from django.test import RequestFactory
+
+from .models import (
+    MatchmakingDetails,
+    ChatHistory,
+    Notification,
+    Lawyer,
+    Customer,
+)
+
+from allauth.socialaccount.models import SocialAccount
+from django.contrib.auth.models import User
+from allauth.socialaccount.models import SocialAccount
+
+from .matchalgo import (
+    get_matched_customers,
+    extract_customer_details,
+    send_match_notification_email,
+    calculate_similarity,
+    update_lawyer_page,
+)
+
+from .forms import CustomerRegistrationForm, LawyerRegistrationForm
+
+import json
+import re
+
+
 
 
 @login_required
@@ -106,10 +135,6 @@ def logout_view(request):
     return redirect('/')
 
 
-from django.http import HttpResponseBadRequest
-from allauth.socialaccount.models import SocialAccount
-
-from .models import ChatHistory
 
 @login_required
 def dashboard(request, user_role=None, user_identifier=None):
@@ -164,10 +189,6 @@ def collect_messages(prompt, context):
 
 
 
-from django.contrib.auth.decorators import login_required
-from django.http import JsonResponse
-from .models import ChatHistory
-import re
 
 @login_required
 def generate_completion_view(request):
@@ -285,20 +306,6 @@ def get_latest_chat_history(request):
     return JsonResponse(data)
 
 
-from django.core.mail import send_mail
-from django.utils import timezone
-from .matchalgo import get_matched_customers, extract_customer_details, send_match_notification_email,calculate_similarity,update_lawyer_page
-
-
-
-from django.http import JsonResponse, HttpResponseBadRequest
-from .models import Lawyer, Customer
-from django.core import serializers
-from django.test import RequestFactory
-from django.shortcuts import get_object_or_404
-import json
-
-from django.http import JsonResponse
 
 @login_required
 def initiate_matchmaking(request):
@@ -371,7 +378,6 @@ def initiate_matchmaking(request):
         return JsonResponse({'message': 'Invalid request method.'}, status=405)
 
 
-from .models import MatchmakingDetails
 
 def get_matched_customers(request):
     # Retrieve matched customers for the current user (lawyer)
@@ -394,6 +400,7 @@ def get_matched_customers(request):
     return JsonResponse(data, safe=False)
 
 
+
 def customer_details(request, customer_id, prev_url):
     try:
         # Retrieve the matched customer details
@@ -405,6 +412,8 @@ def customer_details(request, customer_id, prev_url):
 
 from django.shortcuts import redirect
 
+
+
 def view_matched_customer(request, customer_id):
     # Retrieve matched customer details
     customer = MatchmakingDetails.objects.get(id=customer_id)
@@ -413,17 +422,6 @@ def view_matched_customer(request, customer_id):
     # Redirect to the customer detail page with the previous URL as a parameter
     return redirect('customer_details', customer_id=customer.id, prev_url=prev_url)
 
-
-# views.py
-
-from django.shortcuts import render
-from .models import Lawyer
-
-from allauth.socialaccount.models import SocialAccount
-from django.contrib.auth.models import User
-
-from allauth.socialaccount.models import SocialAccount
-from django.contrib.auth.models import User
 
 def lawyer_details(request, lawyer_id):
     try:
@@ -446,16 +444,6 @@ def lawyer_details(request, lawyer_id):
     context = {'lawyer': lawyer}
     return render(request, 'lawyer_details.html', context)
 
-
-
-
-
-
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
-from .models import Notification
-import json
 
 
 def update_notification_count(request):
@@ -495,13 +483,6 @@ def update_notification_count(request):
         return JsonResponse({'success': False, 'error': 'Invalid action'})
 
 
-
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
-from django.http import QueryDict
-from django.views.decorators.http import require_POST
-from .models import ChatHistory
-
 @csrf_exempt
 @require_POST
 def delete_individual_chat(request):
@@ -513,6 +494,8 @@ def delete_individual_chat(request):
     except Exception as e:
         return JsonResponse({'success': False, 'error': str(e)})
 
+
+
 @csrf_exempt
 @require_POST
 def delete_all_chat_history(request):
@@ -522,11 +505,6 @@ def delete_all_chat_history(request):
     except Exception as e:
         return JsonResponse({'success': False, 'error': str(e)})
 
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
-import json
-from .models import MatchmakingDetails
 
 @csrf_exempt
 @require_POST

@@ -1,12 +1,22 @@
 from django.db import models
 from django.contrib.auth.models import User
 from allauth.socialaccount.models import SocialAccount
+from django.core.validators import RegexValidator
 from .constants import legal_categories, AVAILABILITY_CHOICES, FEE_STRUCTURE_CHOICES, CLIENT_PREFERENCES_CHOICES, LANGUAGE_CHOICES, COMMUNICATION_METHOD_CHOICES, BUDGET_CHOICES
 
 class Customer(models.Model):
     google_id = models.CharField(max_length=255, blank=True, null=True)
     email = models.EmailField(blank=True, null=True)
     communication_method = models.TextField()
+    phone_number = models.CharField(
+        max_length=15,  
+        validators=[
+            RegexValidator(
+                regex=r'^\+?1?\d{9,15}$',  
+                message="Phone number must be entered in the format: '+999999999'. Up to 15 digits allowed."
+            )
+        ]
+    )
     budget = models.CharField(max_length=50, choices=BUDGET_CHOICES, null=True)
     location = models.CharField(max_length=100)  
     language_preferences = models.TextField()
@@ -18,6 +28,15 @@ class Lawyer(models.Model):
     email = models.EmailField(blank=True, null=True)
     legal_specialization = models.TextField()
     communication_method = models.TextField()
+    phone_number = models.CharField(
+        max_length=15,  # Adjust the max_length as needed
+        validators=[
+            RegexValidator(
+                regex=r'^\+?1?\d{9,15}$',  # Customize the regex as needed
+                message="Phone number must be entered in the format: '+999999999'. Up to 15 digits allowed."
+            )
+        ]
+    )
     years_experience = models.IntegerField()
     location = models.CharField(max_length=100)  
     language_preferences = models.TextField()

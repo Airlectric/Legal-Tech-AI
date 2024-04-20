@@ -1,6 +1,7 @@
 from django.core.mail import send_mail
 from django.utils import timezone
 from .models import Lawyer, Customer, MatchmakingDetails
+import logging
 from allauth.socialaccount.models import SocialAccount
 
 
@@ -23,9 +24,6 @@ def calculate_similarity(customer_details, lawyer):
     
     return similarity_score
 
-from .models import Lawyer  # Import the Lawyer model
-
-import logging
 
 # Define a logger
 logger = logging.getLogger(__name__)
