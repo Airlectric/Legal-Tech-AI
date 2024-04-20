@@ -9,6 +9,9 @@ from django.urls import reverse
 from django.utils import timezone
 from django.test import RequestFactory
 
+## chatbot integration
+from .utils import get_legal_category, get_legal_advice,get_completion
+
 from .models import (
     MatchmakingDetails,
     ChatHistory,
@@ -173,9 +176,6 @@ def dashboard(request, user_role=None, user_identifier=None):
     except SocialAccount.DoesNotExist:
         # Handle case where SocialAccount does not exist
         return HttpResponseBadRequest("SocialAccount does not exist for the user.")
-
-## chatbot integration
-from .utils import get_legal_category, get_legal_advice,get_completion
 
 
 def collect_messages(prompt, context):
@@ -529,5 +529,44 @@ def delete_all_clients(request):
         return JsonResponse({'success': True})
     except Exception as e:
         return JsonResponse({'success': False, 'error': str(e)})
+
+
+from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
+from .forms import CustomerRegistrationForm, LawyerRegistrationForm
+from .models import Customer, Lawyer
+from allauth.socialaccount.models import SocialAccount
+
+@login_required
+def edit_profile(request, user_role=None, user_identifier=None):
+    if request.user.is_authenticated:
+        # Determine the model based on the user_role
+        if user_role.lower() == 'customer':
+            user_model = Customer
+            form_class = CustomerRegistrationForm
+        elif user_role.lower() == 'lawyer':
+            user_model = Lawyer
+            form_class = LawyerRegistrationForm
+        else:
+            return redirect('dashboard') # Redirect to dashboard if role is not recognized
+
+        # Fetch the user profile based on the user_identifier
+        try:
+            user_profile = user_model.objects.get(google_id=user_identifier)
+        except user_model.DoesNotExist:
+            return redirect(reverse('dashboard', kwargs={'user_role': user_role, 'user_identifier': user_identifier}))
+
+        if request.method == 'POST':
+            form = form_class(request.POST, instance=user_profile)
+            if form.is_valid():
+                form.save()
+                return redirect(reverse('dashboard', kwargs={'user_role': user_role, 'user_identifier': user_identifier}))
+        else:
+            form = form_class(instance=user_profile)
+
+        return render(request, 'edit_profile.html', {'form': form})
+    else:
+        return redirect('login')
+
 
 

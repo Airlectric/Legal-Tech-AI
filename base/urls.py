@@ -24,5 +24,5 @@ urlpatterns = [
 
     path('delete_client/', views.delete_client, name='delete_client'),
     path('delete_all_clients/', views.delete_all_clients, name='delete_all_clients'),
-    
+    path('edit_profile/<str:user_role>/<str:user_identifier>/', views.edit_profile, name='edit_profile'),
 ]
