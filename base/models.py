@@ -59,6 +59,7 @@ class MatchmakingDetails(models.Model):
     lawyer = models.ForeignKey(User, on_delete=models.CASCADE, related_name='matchmaking_details')
     customer_name = models.CharField(max_length=255)
     customer_email = models.EmailField()
+    customer_phone = models.CharField(max_length=15, default='')
     customer_pic = models.URLField()
     prompt = models.TextField()
     completion = models.TextField()

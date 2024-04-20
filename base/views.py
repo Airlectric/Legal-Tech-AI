@@ -331,6 +331,7 @@ def initiate_matchmaking(request):
                 'prompt': latest_entry.prompt,
                 'completion': latest_entry.completion,
                 'communication_method': customer.communication_method,
+                'phone_number': customer.phone_number,
                 'budget': customer.budget,
                 'location': customer.location,
                 'language_preferences': customer.language_preferences,
@@ -528,3 +529,5 @@ def delete_all_clients(request):
         return JsonResponse({'success': True})
     except Exception as e:
         return JsonResponse({'success': False, 'error': str(e)})
+
+

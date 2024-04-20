@@ -41,6 +41,7 @@ def update_lawyer_page(lawyer_uid, customer_details):
             lawyer=user,
             customer_name=customer_details['customer_name'],
             customer_email=customer_details['customer_email'],
+            customer_phone=customer_details['phone_number'],
             customer_pic=customer_details['customer_pic'],
             prompt=customer_details['prompt'],
             completion=customer_details['completion'],
