@@ -466,6 +466,8 @@ def update_notification_count(request):
         try:
             notification = Notification.objects.get(pk=1)
             notification.count -= 1
+            if notification.count < 0:
+                notification.count = 0 
             notification.save()
             return JsonResponse({'success': True, 'count': notification.count})
         except Notification.DoesNotExist:
@@ -548,13 +550,15 @@ def edit_profile(request, user_role=None, user_identifier=None):
             user_model = Lawyer
             form_class = LawyerRegistrationForm
         else:
-            return redirect('dashboard') # Redirect to dashboard if role is not recognized
+            return redirect(reverse('dashboard', kwargs={'user_role': user_role, 'user_identifier': user_identifier}))
 
         # Fetch the user profile based on the user_identifier
         try:
             user_profile = user_model.objects.get(google_id=user_identifier)
+            is_editing = True # User is editing their profile
         except user_model.DoesNotExist:
-            return redirect(reverse('dashboard', kwargs={'user_role': user_role, 'user_identifier': user_identifier}))
+            user_profile = None # User is registering
+            is_editing = False
 
         if request.method == 'POST':
             form = form_class(request.POST, instance=user_profile)
@@ -564,9 +568,6 @@ def edit_profile(request, user_role=None, user_identifier=None):
         else:
             form = form_class(instance=user_profile)
 
-        return render(request, 'edit_profile.html', {'form': form})
+        return render(request, 'register.html', {'form': form, 'is_editing': is_editing, 'role': user_role})
     else:
         return redirect('login')
-
-
-

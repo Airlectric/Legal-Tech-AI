@@ -43,7 +43,7 @@
                     </div>
                 {% endif %}
             {% endfor %}
-            <button type="submit" class="btn btn-primary w-100">Register as Lawyer</button>
+            <button type="submit" class="btn btn-primary w-100">{% if is_editing %}Save Changes{% else %}Register as Lawyer{% endif %}</button>
         </form>
         
         
@@ -86,9 +86,8 @@
                     </div>
                 {% endif %}
             {% endfor %}
-            <button type="submit" class="btn btn-primary w-100">Register as Customer/User</button>
+            <button type="submit" class="btn btn-primary w-100">{% if is_editing %}Save Changes{% else %}Register as Customer{% endif %}</button>
         </form>
-        
         {% endif %}
     </div>
 </div>
