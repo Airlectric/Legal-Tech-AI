@@ -194,6 +194,8 @@ def collect_messages(prompt, context):
 def generate_completion_view(request):
     if request.method == 'POST':
         prompt = request.POST.get('prompt')
+        verbose = request.POST.get('verbose', 'false') == 'true' # Check if verbose is true
+        print(verbose)
         if prompt:
 
             legal_categories = f'''
@@ -235,7 +237,6 @@ def generate_completion_view(request):
                 <li>Explain how it applies to the situation described in the prompt.</li>
                 <li>Provide additional context or advice if necessary.</li>
             </ol>
-
             
             '''
 
@@ -247,7 +248,8 @@ def generate_completion_view(request):
             2. Provide legal advice based on the Ghanaian 1992 Constitution for the legal issue.
             3. Include relevant legal precedents or cases if applicable for the legal issue.
             4. Your response should be in a conversational and informative style.
-            5. Use proper HTML tags and Bootstrap styling to format your response in the Response_format in the double back ticks: ``{Response_format}``
+            5. Use proper HTML tags and Bootstrap styling to format your response in the Response_format in the double back ticks: ``{Response_format}`` but \n
+            if the "Verbose Response" : {verbose} == True, provide at least two practical scenarios relating to the issue and explain them thoroughly to ensure clarity and understanding.
             '''
 
             # Get completion from OpenAI API

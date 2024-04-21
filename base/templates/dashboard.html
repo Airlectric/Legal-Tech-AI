@@ -144,8 +144,9 @@
             <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
                 <div class="container-fluid">
                     <a class="navbar-brand" href="#">Lawyer Dashboard</a>
-                    <a class="btn btn-dark" href="{% url 'edit_profile' user_role user_identifier %}" data-toggle="tooltip" title="Edit Profile">
-                        <i class="fa fa-edit"></i></a>  
+                    <a class="btn btn-dark" href="{% url 'edit_profile' user_role user_identifier %}"
+                        data-toggle="tooltip" title="Edit Profile">
+                        <i class="fa fa-edit"></i></a>
                     <!-- Notification icon with badge -->
                     <a class="notification-icon" href="#">
                         <i class="fas fa-bell text-white"></i>
@@ -432,10 +433,10 @@
                     }
                 });
 
-                $(document).ready(function(){
-                    $('[data-toggle="tooltip"]').tooltip();   
-                  });
-                  
+                $(document).ready(function () {
+                    $('[data-toggle="tooltip"]').tooltip();
+                });
+
             </script>
 
 
@@ -654,9 +655,10 @@
                     <i class="bi bi-telephone-fill" data-bs-toggle="tooltip" data-bs-placement="top"
                         title="Contact a Lawyer"></i>
                 </button>
-                <a class="btn btn-dark" href="{% url 'edit_profile' user_role user_identifier %}" data-toggle="tooltip" title="Edit Profile">
+                <a class="btn btn-dark" href="{% url 'edit_profile' user_role user_identifier %}" data-toggle="tooltip"
+                    title="Edit Profile">
                     <i class="fa fa-edit"></i></a>
-                                
+
             </div>
 
 
@@ -684,7 +686,8 @@
                         <div id="welcomeMessage" class="card shadow-lg card-custom">
                             <div class="card-body p-2" style="background-color: #35363d;">
                                 <h2 id="welcomeText" class="fw-bold text-center" style="color: #868595;">
-                                     Welcome to <i class="bi bi-filetype-ai" aria-hidden="true"></i>AI &  <i class="fa fa-balance-scale" aria-hidden="true"></i>Law, {{ name }}
+                                    Welcome to <i class="bi bi-filetype-ai" aria-hidden="true"></i>AI & <i
+                                        class="fa fa-balance-scale" aria-hidden="true"></i>Law, {{ name }}
                                 </h2>
                             </div>
                             <!-- Additional Services Section -->
@@ -788,14 +791,24 @@
                         <img src="{{ picture }}" alt="User Image" class="img-thumbnail rounded-circle d-none d-md-block"
                             style="width: 50px;">
                         <input type="text" class="form-control" id="prompt" name="prompt"
-                            placeholder="Enter a prompt here...">
+                            placeholder="Enter you case or issue here...">
                         <div class="input-group-append">
+                            <!-- Verbose Checkbox -->
+                            <div class="input-group-text">
+                                <input type="checkbox" id="verbose" name="verbose" value="true"> Verbose
+                            </div>
                             <button class="btn btn-outline-secondary" type="submit">
                                 <i class="bi bi-arrow-right-circle-fill"></i>
                                 <!-- Bootstrap icon for submission -->
                             </button>
                         </div>
                     </div>
+                    <!-- <div class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" id="verbose">
+                        <label class="form-check-label" for="verboseCheckbox">
+                            Verbose Response
+                        </label>
+                    </div> -->
                 </form>
             </div>
 
@@ -815,11 +828,6 @@
                     .catch(error => console.error('Error:', error));
             }
 
-            /* Load chat history when the page loads
-            window.onload = function () {
-                loadChatHistory();
-                updateCategoryAndParameters(); // Update category and parameters on page load
-            }; */
 
             // Function to append message to chat container
             function appendMessage(message) {
@@ -834,16 +842,11 @@
                 updateCategoryAndParameters();
             }
 
-            /* Function to clear chat history
-            function clearChatHistory() {
-                localStorage.clear();
-                location.reload(); // Reload the page after clearing chat history
-            }*/
 
-            // Event listener for form submission
             document.getElementById("completionForm").addEventListener("submit", function (event) {
                 event.preventDefault();
                 const prompt = document.getElementById("prompt").value;
+                const verbose = document.getElementById("verbose").checked ? 'true' : 'false';
                 fetch("{% url 'generate_completion' %}", {
                     method: 'POST',
                     headers: {
@@ -851,12 +854,13 @@
                         'X-CSRFToken': '{{ csrf_token }}'
                     },
                     body: new URLSearchParams({
-                        prompt: prompt
+                        prompt: prompt,
+                        verbose: verbose
                     })
                 })
                     .then(response => response.json())
                     .then(data => {
-                        document.getElementById("prompt").value = ""; // Clear the prompt field
+                        document.getElementById("prompt").value = "";
                         const message = `
                                 <!-- User and bot conversation -->
                                 <div class="d-flex align-items-start mb-3">
