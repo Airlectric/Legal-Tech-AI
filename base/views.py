@@ -187,9 +187,6 @@ def collect_messages(prompt, context):
     
     return category, legal_advice
 
-
-
-
 @login_required
 def generate_completion_view(request):
     if request.method == 'POST':
@@ -240,7 +237,7 @@ def generate_completion_view(request):
             
             '''
 
-             # Instructions provided to the bot
+            # Instructions provided to the bot
             bot_instructions = f'''
             Perform the following actions:
             1. Summarize the legal issue provided in the prompt in the triple back ticks: ``` {prompt} ```
@@ -248,9 +245,33 @@ def generate_completion_view(request):
             2. Provide legal advice based on the Ghanaian 1992 Constitution for the legal issue.
             3. Include relevant legal precedents or cases if applicable for the legal issue.
             4. Your response should be in a conversational and informative style.
-            5. Use proper HTML tags and Bootstrap styling to format your response in the Response_format in the double back ticks: ``{Response_format}`` but \n
-            if the "Verbose Response" : {verbose} == True, provide at least two practical scenarios relating to the issue and explain them thoroughly to ensure clarity and understanding.
+            5. Use proper HTML tags and Bootstrap styling to format your response in the Response_format in the double back ticks: ``{Response_format}``
             '''
+
+            if verbose:
+                # Include verbose instructions
+                bot_instructions += f'''
+                Each section of the Legal Advice section should be at least 50 words per point and include:
+                
+                <h4>Practical Scenarios:</h4>
+                <hr>
+                <p>For a more detailed understanding, we'll illustrate two practical scenarios relevant to your legal issue:</p>
+                <ol>
+                    <li>
+                        <h5>Scenario 1: [Describe the first practical scenario here]</h5>
+                        <p>
+                            In Scenario 1, we'll explore a common situation that aligns with your legal issue. We'll provide a detailed analysis of the legal principles involved and how they apply to the scenario. Additionally, we'll offer recommendations and potential outcomes based on different courses of action.
+                        </p>
+                    </li>
+                    <li>
+                        <h5>Scenario 2: [Describe the second practical scenario here]</h5>
+                        <p>
+                            Scenario 2 will further delve into another aspect of your legal issue, providing a nuanced perspective. We'll examine real-life examples or hypothetical situations to illustrate the practical implications of various legal approaches. This scenario will enhance your understanding and assist in making informed decisions.
+                        </p>
+                    </li>
+                </ol>
+                '''
+
 
             # Get completion from OpenAI API
             completion = get_completion(bot_instructions)
