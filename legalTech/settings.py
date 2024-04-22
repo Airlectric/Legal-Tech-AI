@@ -152,8 +152,9 @@ LOGOUT_REDIRECT_URL = '/'
 
 # Email configuration
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'localhost'  # Your SMTP server address
-EMAIL_PORT = 1025  # Port for SMTP server (587 for TLS, 465 for SSL)
-EMAIL_USE_TLS = False  # Enable TLS encryption
-EMAIL_HOST_USER = ''  # Your email address
-EMAIL_HOST_PASSWORD = ''  # Your email password
+EMAIL_HOST = 'smtp.gmail.com'  # Your SMTP server address
+EMAIL_PORT = 587  # Port for SMTP server (587 for TLS, 465 for SSL)
+EMAIL_USE_TLS = True  # Enable TLS encryption
+EMAIL_USE_SSL = False
+EMAIL_HOST_USER = 'legalTechai8@gmail.com'  # Your email address
+EMAIL_HOST_PASSWORD = 'odbfvwzauphugorl'  # Your email password

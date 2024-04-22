@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Potential Client Match</title>
+    <style>
+        /* Reset default margin and padding */
+        body, h1, p, ul, li {
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Set font family and size */
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        /* Container styles */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header styles */
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        /* Paragraph styles */
+        p {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        /* List styles */
+        ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 5px;
+        }
+        
+        /* AI response styles */
+        .ai-response {
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        /* Footer styles */
+        .footer {
+            margin-top: 20px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>New Potential Client Match</h1>
+        <p>Hi {{ user.username }},</p>
+        <p>You have a potential client match:</p>
+        <ul>
+            <li><strong>Name:</strong> {{ customer_name }}</li>
+            <li><strong>Category of Case:</strong> {{ category }}</li>
+            <li><strong>Customer Issue:</strong> {{ prompt }}</li>
+        </ul>
+        <p><strong>AI assistant's Response:</strong></p>
+        <div class="ai-response">{{ completion_text | safe }}</div>
+        <p>Please check your dashboard for more details.</p>
+        <p class="footer">Best regards,<br>The LegalTech Team</p>
+    </div>
+</body>
+</html>

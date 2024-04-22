@@ -3,6 +3,10 @@ from django.utils import timezone
 from .models import Lawyer, Customer, MatchmakingDetails
 import logging
 from allauth.socialaccount.models import SocialAccount
+from legalTech.settings import EMAIL_HOST_USER
+from django.core.mail import EmailMultiAlternatives
+from django.template.loader import render_to_string
+from django.utils.html import strip_tags
 
 
 
@@ -100,7 +104,7 @@ def extract_customer_details(chat_entry):
     }
     return customer_details
 
-import html2text
+
 
 def send_match_notification_email(lawyer_uid, customer_details):
     try:
@@ -110,16 +114,28 @@ def send_match_notification_email(lawyer_uid, customer_details):
         # Extract the associated User object
         user = social_account.user
         
-        # Convert HTML completion to plain text
-        completion_text = html2text.html2text(customer_details['completion'])
-        
-        # Construct email content
+        # Construct email subject
         email_subject = "New Potential Client Match"
-        email_body = f"Hi {user.username},\n\nYou have a potential client match:\n\nName: {customer_details['customer_name']}\nCategory of Case: {customer_details['category']}\nBrief Description: {customer_details['prompt']}\n\nUser's Response:\n{completion_text}\n\nPlease check your dashboard for more details.\n\nBest regards,\nThe LegalMatch Team"
-
+        
+        # Render HTML content for email body
+        email_html_message = render_to_string('match_notification.html', {
+            'user': user,
+            'customer_name': customer_details['customer_name'],
+            'category': customer_details['category'],
+            'prompt': customer_details['prompt'],
+            'completion_text': customer_details['completion'],
+        })
+        
+        # Strip HTML tags for plain text version of email
+        email_plain_message = strip_tags(email_html_message)
+        
         # Send email notification
-        send_mail(email_subject, email_body, 'agudeydaniel8@gmail.com', [user.email])
+        msg = EmailMultiAlternatives(email_subject, email_plain_message, 'legaltechai8@gmail.com', [user.email])
+        msg.attach_alternative(email_html_message, "text/html")
+        msg.send()
+        
     except SocialAccount.DoesNotExist:
         # Handle case where SocialAccount does not exist for the lawyer
         pass
+
 
