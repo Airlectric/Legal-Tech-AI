@@ -22,7 +22,7 @@
 ## Introduction
 Welcome to LegalTech, a project designed to empower access to justice in Ghana by leveraging AI technology. This platform aims to bridge the gap between individuals and legal assistance, providing personalized legal guidance, virtual consultations with legal experts, and automated document preparation services for common legal issues.
 
-![LegalTech](images/legaltech.png)
+![LegalTech](images/legaltech.jpg)
 
 ## Features
 - **AI-Powered Matchmaking**: Matches lawyers with clients based on their legal needs.
@@ -71,15 +71,6 @@ Welcome to LegalTech, a project designed to empower access to justice in Ghana b
 - Subscribe to access premium consultations with legal experts.
 - Use the automated document preparation feature for common legal issues.
 
-## Contributing
-Contributions are welcome! If you have any suggestions, bug reports, or feature requests, please open an issue or submit a pull request.
-
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Contact Information
-For any inquiries or support, please contact [Your Name](mailto:your-email@example.com).
-
 ## Executive Summary
 LegalTech aims to address the challenge of limited access to legal information and services, particularly among marginalized communities in Ghana, by leveraging AI technology to develop a comprehensive legal aid platform.
 
@@ -106,28 +97,35 @@ The financial plan includes revenue projections, funding requirements, and finan
 To provide a comprehensive overview of the LegalTech application, we've included screenshots that describe various aspects of the application. These images are hosted within the repository and can be easily added to the README.md file using Markdown syntax.
 
 ### Dashboard
-![Dashboard](images/dashboard.png)
-The dashboard provides an overview of matched clients and received notifications.
+
+![Customer Dashboard](images/customerDashboard.JPG)
+The customer dashboard provides an the ai interface contact lawyer button and view lawyer details button, and finally edit profile.
+
+
+![Lawyer Dashboard](images/lawyerDashboard.JPG)
+The lawyer dashboard provides an overview of matched clients and received notifications.
+
 
 ### Client Matching
-![Client Matching](images/client_matching.png)
+![Client Matching](images/contactLawyer.JPG)
 This feature shows how clients are matched with lawyers based on their legal needs.
 
+
 ### AI-Generated Advice
-![AI-Generated Advice](images/ai_advice.png)
+![AI-Generated Advice](images/AI_advice.JPG)
 The AI-generated advice section offers free legal advice to users.
 
+
 ### Subscription-Based Consultations
-![Subscription-Based Consultations](images/subscription_consultations.png)
+![Subscription-Based Consultations](images/lawyerDetails.JPG)
 Premium consultations with legal experts are available for a subscription fee.
 
-### Automated Document Preparation
-![Automated Document Preparation](images/document_preparation.png)
-Assists users in preparing legal documents with automated tools.
 
 ### Responsive Design
-![Responsive Design](images/responsive_design.png)
+![Responsive Design](images/responsive_design.JPG)
+
 The application is designed to be responsive, ensuring accessibility and usability across various devices.
+
 
 
 ## Conclusion
@@ -136,6 +134,22 @@ LegalTech is a collaborative effort to revolutionize access to justice in Ghana 
 
 ## Team
 This project was developed collaboratively by the following team members:
-- [Team Member 1](mailto:team-member1@example.com)
-- [Team Member 2](mailto:team-member2@example.com)
-- [Team Member 3](mailto:team-member3@example.com)
+
+- [Daniel Agudey Doe](mailto:agudeydaniel8@gmail.com)
+- [Boniface Delali Dakey](mailto:dak.boniface@gmail.com)
+- [Jeff Feglo](mailto:feglojeff@gmail.com)
+- [Precious Adedeji](mailto:preciousadedeji27@gmail.com)
+- [Elizabeth Asaa](mailto:elizabethasaa534@gmail.com)
+
+
+## Acknowledgements
+We would like to express our gratitude to all the contributors, mentors for their support and guidance throughout the development of LegalTech. Your contributions have been invaluable in making this project a reality.
+
+## Future Plans
+As we look forward, we are excited about the potential of LegalTech to make a significant impact on access to justice in Ghana. We plan to continue developing new features, improving the platform's usability, and expanding our partnerships with legal aid organizations and government agencies. We are also exploring opportunities to integrate with other legal technology platforms to provide a more comprehensive legal assistance service.
+
+## License
+This project is licensed under the MIT License. For more information, please see the [LICENSE](LICENSE) file.
+
+## Contact Information
+For any inquiries or support, please contact us at [Legal Tech AI](mailto:legaltechai8@gmail.com).
