@@ -137,7 +137,7 @@ This feature shows how clients are matched with lawyers based on their legal nee
 
 
 ### AI-Generated Advice
-![AI-Generated Advice](images/AI_advice.JPG)
+![AI-Generated Advice](images/ai_advice.JPG)
 The AI-generated advice section offers free legal advice to users.
 
 
