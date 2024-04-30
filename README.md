@@ -43,7 +43,7 @@ Welcome to LegalTech, a project designed to empower access to justice in Ghana b
 ## Setup Instructions
 1. Clone the repository to your local machine.
    ```
-   git clone https://github.com/your-username/legaltech.git
+   git clone https://github.com/Airlectric/Legal_Tech_Project.git
    ```
 2. Navigate to the project directory.
    ```
