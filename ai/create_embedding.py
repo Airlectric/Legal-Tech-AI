@@ -6,7 +6,6 @@ from pinecone import Pinecone, ServerlessSpec
 from langchain_openai import OpenAIEmbeddings
 import os
 from dotenv import load_dotenv, find_dotenv
-from tqdm.auto import tqdm
 from uuid import uuid4
 from constitutionOfGhana import articles
 
@@ -31,40 +30,48 @@ class CreateEmbedding:
         create_embeddings_with_meta(text_splitter, embed, index): Creates embeddings with metadata and stores them in the Pinecone index.
     """
 
-    load_dotenv(find_dotenv())
-    model_being_trained_for:str = 'gpt-3.5-turbo'
-    token_encoding_name:str = 'cl100k_base'
-    embedding_model_name:str = 'text-embedding-ada-002'
+    load_dotenv(find_dotenv())    
     OPENAI_API_KEY:str = os.environ.get("OPENAI_API_KEY")
     PINECONE_API_KEY:str = os.environ.get("PINECONE_API_KEY")
     PINECONE_INDEX_NAME:str = os.environ.get("PINECONE_INDEX_NAME")
-    
-    def __init__(self):
+    PINECONE_CLOUD_PROVIDER:str = os.environ.get("PINECONE_CLOUD_PROVIDER")
+    PINECONE_CLOUD_REGION:str = os.environ.get("PINECONE_CLOUD_REGION")
+    def __init__(self, batch_limit:int = 100,vector_dimension:int=1536, splitter_chunk_size:int = 400, splitter_chunk_overlap:int =20,vector_query_metric:str='dotproduct', model_being_trained_for:str = 'gpt-3.5-turbo',token_encoding_name:str = 'cl100k_base',embedding_model_name:str = 'text-embedding-ada-002', separators:list = ["\n\n", "\n", " ", ""]):
         """Initializes the CreateEmbedding class.
 
         This constructor sets up the necessary environment variables, initializes the Pinecone client, and loads the tokenizer.
         """
+        self.batch_limit = batch_limit
+        self.model_being_trained_for = model_being_trained_for
+        self.token_encoding_name = token_encoding_name
+        self.embedding_model_name = embedding_model_name
+        self.splitter_chunk_size = splitter_chunk_size
+        self.splitter_chunk_overlap = splitter_chunk_overlap
+        self.vector_query_metric = vector_query_metric
+        self.vector_dimension = vector_dimension
+        self.separators = separators
+        
         self.pinecone = Pinecone(api_key=self.PINECONE_API_KEY)
         tiktoken.encoding_for_model(self.model_being_trained_for)
         self.tokenizer = tiktoken.get_encoding(self.token_encoding_name)
         if self.PINECONE_INDEX_NAME not in self.pinecone.list_indexes().names():
             self.pinecone.create_index(
                 name=self.PINECONE_INDEX_NAME,
-                dimension=1536,
-                metric='dotproduct',
+                dimension=self.vector_dimension,
+                metric=self.vector_query_metric,
                 spec=ServerlessSpec(
-                    cloud='aws',
-                    region='us-east-1'
+                    cloud=self.PINECONE_CLOUD_PROVIDER,
+                    region=self.PINECONE_CLOUD_REGION
                 )
             )
             
         index = self.pinecone.Index(self.PINECONE_INDEX_NAME)
         
         text_splitter_recursive = RecursiveCharacterTextSplitter(
-        chunk_size=400,
-        chunk_overlap=20,
+        chunk_size=self.splitter_chunk_size,
+        chunk_overlap=self.splitter_chunk_overlap,
         length_function=self.tiktoken_len,
-        separators=["\n\n", "\n", " ", ""]
+        separators=self.separators
     )
         embeddings = self.create_embeddings()
         self.create_embeddings_with_meta(text_splitter_recursive, embeddings, index)
@@ -148,11 +155,11 @@ class CreateEmbedding:
         if self.PINECONE_INDEX_NAME not in self.pinecone.list_indexes().names():
             self.pinecone.create_index(
                 name=self.PINECONE_INDEX_NAME,
-                dimension=1536,
-                metric='dotproduct',
+                dimension=self.vector_dimension,
+                metric=self.vector_query_metric,
                 spec=ServerlessSpec(
-                    cloud='aws',
-                    region='us-east-1'
+                    cloud=self.PINECONE_CLOUD_PROVIDER,
+                    region=self.PINECONE_CLOUD_REGION
                 )
             )
             
@@ -167,7 +174,6 @@ class CreateEmbedding:
             embed (OpenAIEmbeddings): An instance of the OpenAIEmbeddings class.
             index (PineconeVectorStore): An instance of the PineconeVectorStore class.
         """
-        batch_limit = 100
 
         texts = []
         metadatas = []
@@ -187,7 +193,7 @@ class CreateEmbedding:
                     } for j, text in enumerate(record_texts)]
                     texts.extend(record_texts)
                     metadatas.extend(record_metadatas)
-                    if len(texts) >= batch_limit:
+                    if len(texts) >= self.batch_limit:
                         ids = [str(uuid4()) for _ in range(len(texts))]
                         embeds = embed.embed_documents(texts)
                         index.upsert(vectors=zip(ids, embeds, metadatas))
