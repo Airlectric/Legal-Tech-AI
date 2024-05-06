@@ -7,7 +7,7 @@ load_dotenv()
 
 
 # Create an instance of the OpenAI class
-client = OpenAI(api_key=os.getenv('OPENAI_API_KEY'))
+client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
 
 def get_completion(prompt, temperature=0, model='gpt-3.5-turbo'):
     messages = [{"role": "user", "content": prompt}]

@@ -187,6 +187,8 @@ def collect_messages(prompt, context):
     
     return category, legal_advice
 
+from .ai.use_embeddings import UseEmbedding 
+
 @login_required
 def generate_completion_view(request):
     if request.method == 'POST':
@@ -273,8 +275,14 @@ def generate_completion_view(request):
                 '''
 
 
-            # Get completion from OpenAI API
-            completion = get_completion(bot_instructions)
+            # # Get completion from OpenAI API
+            # completion = get_completion(bot_instructions)
+
+            # Create an instance of UseEmbedding class
+            use_embedding = UseEmbedding()
+
+            # Ask a question and retrieve the answer
+            completion = use_embedding.ask_question(bot_instructions)
 
             # Save chat history in the database
             ChatHistory.objects.create(
