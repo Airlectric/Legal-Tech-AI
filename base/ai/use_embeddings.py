@@ -9,12 +9,8 @@ import os
 from dotenv import load_dotenv, find_dotenv
 from langchain.chains import RetrievalQAWithSourcesChain
 
-
-import os
-from dotenv import load_dotenv, find_dotenv
 from pinecone import Pinecone
-from pinecone.vectorstore import PineconeVectorStore
-from openai_chatbot import OpenAIEmbeddings, ChatOpenAI, ConversationBufferMemory, ConversationalRetrievalChain
+
 
 class UseEmbedding:
     """

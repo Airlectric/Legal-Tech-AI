@@ -188,6 +188,7 @@ def collect_messages(prompt, context):
     return category, legal_advice
 
 from .ai.use_embeddings import UseEmbedding 
+import asyncio
 
 @login_required
 def generate_completion_view(request):
@@ -196,6 +197,12 @@ def generate_completion_view(request):
         verbose = request.POST.get('verbose', 'false') == 'true' # Check if verbose is true
         print(verbose)
         if prompt:
+
+             # Ask a question and retrieve the answer asynchronously
+            use_embedding = UseEmbedding()
+            laws = use_embedding.ask_question(prompt+" , state the article,clause, and exact law content")
+            print(laws)
+            
 
             legal_categories = f'''
                 "Constitutional Law", "Administrative Law", "Criminal Law", "Civil Law", "International Law",
@@ -232,9 +239,9 @@ def generate_completion_view(request):
              <h4>Legal Advice:</h4>
             <hr>
             <ol>
-                <li>Quote the relevant law.</li>
-                <li>Explain how it applies to the situation described in the prompt.</li>
-                <li>Provide additional context or advice if necessary.</li>
+                <li>[State exactly one of the relevant laws relating closely to the issue, State the output by article, clause and law content.]</li>
+                <li>[Explain how the chosen law applies to the situation described in the prompt.]</li>
+                <li>[Provide additional context or advice if necessary.]</li>
             </ol>
             
             '''
@@ -244,7 +251,7 @@ def generate_completion_view(request):
             Perform the following actions:
             1. Summarize the legal issue provided in the prompt in the triple back ticks: ``` {prompt} ```
             2. Choose a category of law strictly based on this list of laws : {legal_categories}
-            2. Provide legal advice based on the Ghanaian 1992 Constitution for the legal issue.
+            2. Provide legal advice based on the Ghanaian 1992 Constitution for the legal issue based on the:{laws}.
             3. Include relevant legal precedents or cases if applicable for the legal issue.
             4. Your response should be in a conversational and informative style.
             5. Use proper HTML tags and Bootstrap styling to format your response in the Response_format in the double back ticks: ``{Response_format}``
@@ -276,13 +283,7 @@ def generate_completion_view(request):
 
 
             # # Get completion from OpenAI API
-            # completion = get_completion(bot_instructions)
-
-            # Create an instance of UseEmbedding class
-            use_embedding = UseEmbedding()
-
-            # Ask a question and retrieve the answer
-            completion = use_embedding.ask_question(bot_instructions)
+            completion = get_completion(bot_instructions)
 
             # Save chat history in the database
             ChatHistory.objects.create(
