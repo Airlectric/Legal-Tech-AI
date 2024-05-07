@@ -9,8 +9,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.test import RequestFactory
 
-## chatbot integration
-from .utils import get_legal_category, get_legal_advice,get_completion
+from .utils import get_completion
 
 from .models import (
     MatchmakingDetails,
