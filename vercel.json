@@ -1,14 +1,25 @@
 {
-
-"builds": [{
-    "src": "legalTech/wsgi.py",
-    "use": "@vercel/python",
-    "config": { "maxLambdaSize": "15mb", "runtime": "python3.12" }
-}],
-"routes": [
-    {
+    "builds": [
+      {
+        "src": "legalTech/wsgi.py",
+        "use": "@vercel/python",
+        "config": {
+          "maxLambdaSize": "15mb",
+          "runtime": "python3.12"
+        }
+      }
+    ],
+    "routes": [
+      {
         "src": "/(.*)",
         "dest": "legalTech/wsgi.py"
+      }
+    ],
+    "build": {
+      "commands": [
+        "apt-get update",  # Update package lists (Linux-specific)
+        "apt-get install -y swig"  # Install swig
+      ]
     }
-]
-}
+  }
+  
