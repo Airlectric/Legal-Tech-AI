@@ -5,8 +5,7 @@
        "use": "@vercel/python",
        "config": {
          "maxLambdaSize": "15mb",
-         "runtime": "python3.9",
-         "systemPackages": ["swig"]
+         "runtime": "python3.9"
        }
      }
   ],
