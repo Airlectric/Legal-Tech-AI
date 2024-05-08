@@ -281,7 +281,7 @@ def generate_completion_view(request):
                 '''
 
 
-            # # Get completion from OpenAI API
+            # Get completion from OpenAI API
             completion = get_completion(bot_instructions)
 
             # Save chat history in the database

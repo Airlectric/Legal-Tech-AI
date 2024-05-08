@@ -36,7 +36,7 @@ Welcome to LegalTech, a project designed to empower access to justice in Ghana b
 ## Technologies Used
 - **Frontend**: HTML, CSS, JavaScript
 - **Backend**: Django (Python)
-- **Database**: PostgreSQL
+- **Database**: SQlite
 - **AI and Machine Learning**: OpenAI, LangChain
 - **Other Tools**: Bootstrap, jQuery, AJAX
 
