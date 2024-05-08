@@ -17,7 +17,7 @@ cryptography==42.0.7
 dataclasses-json==0.5.14
 defusedxml==0.8.0rc2
 distro==1.9.0
-Django==5.0.4
+Django==4.2.9
 django-allauth==0.62.1
 django-phonenumber-field==7.3.0
 entrypoints==0.4
