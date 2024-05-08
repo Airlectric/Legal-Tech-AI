@@ -177,29 +177,18 @@ def dashboard(request, user_role=None, user_identifier=None):
         return HttpResponseBadRequest("SocialAccount does not exist for the user.")
 
 
-def collect_messages(prompt, context):
-    category = get_legal_category(prompt)
-    legal_advice = get_legal_advice(prompt, category)
-    
-    context.append({'role': 'user', 'content': prompt})
-    context.append({'role': 'assistant', 'content': legal_advice})
-    
-    return category, legal_advice
 
-from .ai.use_embeddings import UseEmbedding 
-import asyncio
+from .ai.use_embeddings import ask_question
 
 @login_required
 def generate_completion_view(request):
     if request.method == 'POST':
         prompt = request.POST.get('prompt')
-        verbose = request.POST.get('verbose', 'false') == 'true' # Check if verbose is true
+        verbose = request.POST.get('verbose', 'false') == 'true' 
         print(verbose)
         if prompt:
 
-             # Ask a question and retrieve the answer asynchronously
-            use_embedding = UseEmbedding()
-            laws = use_embedding.ask_question(prompt+" , state the article,clause, and exact law content")
+            laws = ask_question(prompt+" , state the article,clause, and exact law content")
             print(laws)
             
 
@@ -238,7 +227,7 @@ def generate_completion_view(request):
              <h4>Legal Advice:</h4>
             <hr>
             <ol>
-                <li>[State exactly one of the relevant laws relating closely to the issue, State the output by article, clause and law content.]</li>
+                <li>[State exactly one of the relevant laws as it is exactly no paraphrasing or changes but must be relating closely to the issue, State the output by article, clause and law content.]</li>
                 <li>[Explain how the chosen law applies to the situation described in the prompt.]</li>
                 <li>[Provide additional context or advice if necessary.]</li>
             </ol>
@@ -250,7 +239,7 @@ def generate_completion_view(request):
             Perform the following actions:
             1. Summarize the legal issue provided in the prompt in the triple back ticks: ``` {prompt} ```
             2. Choose a category of law strictly based on this list of laws : {legal_categories}
-            2. Provide legal advice based on the Ghanaian 1992 Constitution for the legal issue based on the:{laws}.
+            2. Provide legal advice based on the Ghanaian 1992 Constitution for the legal issue based on the:{laws} but state the law exactly with no changes.
             3. Include relevant legal precedents or cases if applicable for the legal issue.
             4. Your response should be in a conversational and informative style.
             5. Use proper HTML tags and Bootstrap styling to format your response in the Response_format in the double back ticks: ``{Response_format}``
