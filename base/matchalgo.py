@@ -14,11 +14,17 @@ def calculate_similarity(customer_details, lawyer):
     # Initialize similarity score
     similarity_score = 0
     
-    # Calculate similarity based on common language preferences
-    customer_languages = set(customer_details.get('language_preferences', []))
-    lawyer_languages = set(lawyer.language_preferences.split(','))
-    language_similarity = len(customer_languages.intersection(lawyer_languages)) / len(customer_languages.union(lawyer_languages))
-    similarity_score += language_similarity
+    # Retrieve language preferences from customer and lawyer
+    customer_languages = customer_details.get('language_preferences')
+    lawyer_languages = lawyer.language_preferences
+    
+    # Check if any language from customer matches any language from lawyer
+    if any(language in lawyer_languages for language in customer_languages):
+        similarity_score += 0.5  # Increment score if there's a match
+    
+    # Calculate similarity based on communication method
+    if customer_details.get('communication_method') == lawyer.communication_method:
+        similarity_score += 0.5  # Increment score if communication methods match
     
     # Calculate similarity based on location
     if customer_details.get('location') == lawyer.location:
