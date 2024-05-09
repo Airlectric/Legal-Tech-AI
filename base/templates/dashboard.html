@@ -624,6 +624,8 @@
                 .tool-icon {
                     animation: pulse 2s infinite;
                 }
+
+                
             </style>
         </head>
 
@@ -661,10 +663,6 @@
 
             </div>
 
-
-
-
-
             <div class="container py-3">
                 <div class="row justify-content-center">
                     <div class="col-lg-12">
@@ -683,7 +681,7 @@
                     <!-- Chat container -->
                     <div id="chatContainer" class="chat-container">
                         <!-- Welcome Section -->
-                        <div id="welcomeMessage" class="card shadow-lg card-custom">
+                        <div id="welcomeMessage" class="card shadow-lg card-custom ">
                             <div class="card-body p-2" style="background-color: #35363d;">
                                 <h2 id="welcomeText" class="fw-bold text-center" style="color: #868595;">
                                     Welcome to <i class="bi bi-filetype-ai" aria-hidden="true"></i>AI & <i
@@ -795,7 +793,9 @@
                         <div class="input-group-append">
                             <!-- Verbose Checkbox -->
                             <div class="input-group-text">
-                                <input type="checkbox" id="verbose" name="verbose" value="true"> Verbose
+                                <input type="checkbox" id="verbose" name="verbose" value="true">
+                                <i class="bi bi-info-circle-fill" data-bs-toggle="tooltip" data-bs-placement="top"
+                        title="Enable detailed output"></i>
                             </div>
                             <button class="btn btn-outline-secondary" type="submit">
                                 <i class="bi bi-arrow-right-circle-fill"></i>
@@ -803,12 +803,6 @@
                             </button>
                         </div>
                     </div>
-                    <!-- <div class="form-check mt-2">
-                        <input class="form-check-input" type="checkbox" id="verbose">
-                        <label class="form-check-label" for="verboseCheckbox">
-                            Verbose Response
-                        </label>
-                    </div> -->
                 </form>
             </div>
 
