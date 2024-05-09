@@ -1,0 +1,1 @@
+web: gunicorn legalTech.wsgi --log-file -
