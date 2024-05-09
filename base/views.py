@@ -367,7 +367,7 @@ def initiate_matchmaking(request):
 
         # Implement matching algorithm to prioritize and select the best-matched lawyer
         best_matched_lawyer = None
-        max_similarity = 0
+        max_similarity = 0.5
         for lawyer in available_lawyers:
             # Calculate similarity score between customer details and lawyer preferences
             similarity_score = calculate_similarity(customer_details, lawyer)
