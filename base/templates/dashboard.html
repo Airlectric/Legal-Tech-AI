@@ -514,6 +514,7 @@
                 .chat-container {
                     padding-bottom: 50px;
                     overflow-y: auto;
+                    width: 100%;
                     height: 100vh;
 
                 }
@@ -688,8 +689,7 @@
                         <div id="welcomeMessage" class="card shadow-lg card-custom centered">
                             <div class="card-body p-2" style="background-color: #35363d;">
                                 <h2 id="welcomeText" class="fw-bold text-center" style="color: #868595;">
-                                    Welcome to <i class="bi bi-filetype-ai" aria-hidden="true"></i>AI & <i
-                                        class="fa fa-balance-scale" aria-hidden="true"></i>Law, {{ name }}
+                                    Hello, {{ name }}! How can I assist you today?
                                 </h2>
                             </div>
                             <!-- Additional Services Section -->
@@ -716,7 +716,7 @@
                                                 style="object-fit: cover; height: 200px;">
                                             <div class="card-body">
                                                 <h5 class="card-title text-center">Legal Tech</h5>
-                                                <p class="card-text text-center">Explore the latest in legal technology
+                                                <p class="card-text text-center">Explore the latest in legal technological
                                                     solutions.</p>
                                             </div>
                                         </div>
@@ -729,8 +729,7 @@
                                                 style="object-fit: cover; height: 200px;">
                                             <div class="card-body">
                                                 <h5 class="card-title text-center">Legal Advice</h5>
-                                                <p class="card-text text-center">Access comprehensive legal advice and
-                                                    resources.</p>
+                                                <p class="card-text text-center">Access comprehensive legal advice and</p>
                                             </div>
                                         </div>
                                     </div>
@@ -754,9 +753,9 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-start mb-3">
-                                <div class="me-3">
+                                <div class="me-2">
                                     <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/lightning-fill.svg"
-                                        alt="Bot Image" class="img-thumbnail rounded-circle" style="width: 50px;">
+                                      alt="Bot Image"  style="width: auto;">
                                 </div>
                                 <div class="card ">
                                     <div class="card-body">
@@ -828,22 +827,22 @@
             }
 
 
-          // Function to append message to chat container
-function appendMessage(message) {
-    const chatContainer = document.getElementById("chatContainer");
-    const messageDiv = document.createElement("div");
-    messageDiv.classList.add("message");
-    messageDiv.innerHTML = message;
-    chatContainer.appendChild(messageDiv);
+            // Function to append message to chat container
+            function appendMessage(message) {
+                const chatContainer = document.getElementById("chatContainer");
+                const messageDiv = document.createElement("div");
+                messageDiv.classList.add("message");
+                messageDiv.innerHTML = message;
+                chatContainer.appendChild(messageDiv);
 
-    // Scroll to bottom of chat container with a slight delay
-    setTimeout(() => {
-        chatContainer.scrollTop = chatContainer.scrollHeight;
-    }, 50); // Adjust the delay as needed
+                // Scroll to bottom of chat container with a slight delay
+                setTimeout(() => {
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, 50); // Adjust the delay as needed
 
-    // Update category and parameters after appending message
-    updateCategoryAndParameters();
-}
+                // Update category and parameters after appending message
+                updateCategoryAndParameters();
+            }
 
 
             document.getElementById("completionForm").addEventListener("submit", function (event) {
@@ -879,7 +878,7 @@ function appendMessage(message) {
                                 <div class="d-flex align-items-start mb-3">
                                     <!-- Bot response -->
                                     <div class="me-3">
-                                        <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/lightning-fill.svg" alt="Bot Icon" class="img-thumbnail" style="width: 50px;">
+                                        <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/lightning-fill.svg" alt="Bot Icon" style="width: auto;">
                                     </div>
                                     <div>
                                         <p><strong>Bot:</strong></p>
@@ -925,7 +924,7 @@ function appendMessage(message) {
             var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
                 return new bootstrap.Tooltip(tooltipTriggerEl)
             })
-            
+
 
             let responseData = null;
             document.getElementById("contactLawyerBtn").addEventListener("click", function () {

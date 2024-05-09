@@ -23,6 +23,9 @@ class Customer(models.Model):
     registration_complete = models.BooleanField(default=False)
     social_account = models.OneToOneField(SocialAccount, on_delete=models.CASCADE, blank=True, null=True, related_name='customer_social_account')
 
+    def __str__(self):
+        return f"Customer: {self.email or self.google_id}"
+
 class Lawyer(models.Model):
     google_id = models.CharField(max_length=255, blank=True, null=True)
     email = models.EmailField(blank=True, null=True)
@@ -47,12 +50,18 @@ class Lawyer(models.Model):
     registration_complete = models.BooleanField(default=False)
     social_account = models.OneToOneField(SocialAccount, on_delete=models.CASCADE, blank=True, null=True, related_name='lawyer_social_account')
 
+    def __str__(self):
+        return f"Lawyer: {self.email or self.google_id}"
+
 
 class ChatHistory(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     prompt = models.TextField()
     completion = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Chat History for User ID: {self.user.id}"
 
 
 class MatchmakingDetails(models.Model):
@@ -67,6 +76,9 @@ class MatchmakingDetails(models.Model):
     budget = models.CharField(max_length=50)
     location = models.CharField(max_length=100)
     language_preferences = models.TextField()
+
+    def __str__(self):
+        return f"Matchmaking Profile for Lawyer ID: {self.lawyer.id}"
 
 
 
