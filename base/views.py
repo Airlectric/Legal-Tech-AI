@@ -372,7 +372,7 @@ def initiate_matchmaking(request):
             # Calculate similarity score between customer details and lawyer preferences
             similarity_score = calculate_similarity(customer_details, lawyer)
             print('score:',similarity_score)
-            if similarity_score > max_similarity:
+            if similarity_score >= max_similarity:
                 max_similarity = similarity_score
                 best_matched_lawyer = lawyer
 
