@@ -512,11 +512,17 @@
 
                 /* Chat styles */
                 .chat-container {
-                    max-height: 450px;
-                    /* Limit chat container height */
+                    padding-bottom: 50px;
                     overflow-y: auto;
-                    /* Enable vertical scroll */
+                    height: 100vh;
+
                 }
+
+                .centered {
+                    margin: auto;
+                    width: 100%;
+                }
+
 
                 .message {
                     margin-bottom: 10px;
@@ -624,8 +630,6 @@
                 .tool-icon {
                     animation: pulse 2s infinite;
                 }
-
-                
             </style>
         </head>
 
@@ -681,7 +685,7 @@
                     <!-- Chat container -->
                     <div id="chatContainer" class="chat-container">
                         <!-- Welcome Section -->
-                        <div id="welcomeMessage" class="card shadow-lg card-custom ">
+                        <div id="welcomeMessage" class="card shadow-lg card-custom centered">
                             <div class="card-body p-2" style="background-color: #35363d;">
                                 <h2 id="welcomeText" class="fw-bold text-center" style="color: #868595;">
                                     Welcome to <i class="bi bi-filetype-ai" aria-hidden="true"></i>AI & <i
@@ -783,19 +787,19 @@
                     <i class="bi bi-trash"></i> <!-- Trash Can Icon -->
                     <i class="bi bi-exclamation-triangle-fill"></i> <!-- Warning Sign -->
                 </button>
-                <form id="completionForm" class="mt-2">
+                <form id="completionForm">
                     {% csrf_token %}
                     <div class="input-group input-group-md search-bar shadow-md p-3">
                         <img src="{{ picture }}" alt="User Image" class="img-thumbnail rounded-circle d-none d-md-block"
                             style="width: 50px;">
-                        <input type="text" class="form-control" id="prompt" name="prompt"
-                            placeholder="Enter you case or issue here...">
+                        <textarea class="form-control" id="prompt" name="prompt" rows="1"
+                            placeholder="Enter your case or issue here..."></textarea>
                         <div class="input-group-append">
                             <!-- Verbose Checkbox -->
                             <div class="input-group-text">
                                 <input type="checkbox" id="verbose" name="verbose" value="true">
                                 <i class="bi bi-info-circle-fill" data-bs-toggle="tooltip" data-bs-placement="top"
-                        title="Enable detailed output"></i>
+                                    title="Enable detailed output"></i>
                             </div>
                             <button class="btn btn-outline-secondary" type="submit">
                                 <i class="bi bi-arrow-right-circle-fill"></i>
@@ -805,6 +809,7 @@
                     </div>
                 </form>
             </div>
+
 
         </body>
         <script>
@@ -823,18 +828,22 @@
             }
 
 
-            // Function to append message to chat container
-            function appendMessage(message) {
-                const chatContainer = document.getElementById("chatContainer");
-                const messageDiv = document.createElement("div");
-                messageDiv.classList.add("message");
-                messageDiv.innerHTML = message;
-                chatContainer.appendChild(messageDiv);
-                // Scroll to bottom of chat container
-                chatContainer.scrollTop = chatContainer.scrollHeight;
-                // Update category and parameters after appending message
-                updateCategoryAndParameters();
-            }
+          // Function to append message to chat container
+function appendMessage(message) {
+    const chatContainer = document.getElementById("chatContainer");
+    const messageDiv = document.createElement("div");
+    messageDiv.classList.add("message");
+    messageDiv.innerHTML = message;
+    chatContainer.appendChild(messageDiv);
+
+    // Scroll to bottom of chat container with a slight delay
+    setTimeout(() => {
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }, 50); // Adjust the delay as needed
+
+    // Update category and parameters after appending message
+    updateCategoryAndParameters();
+}
 
 
             document.getElementById("completionForm").addEventListener("submit", function (event) {
@@ -916,8 +925,7 @@
             var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
                 return new bootstrap.Tooltip(tooltipTriggerEl)
             })
-
-
+            
 
             let responseData = null;
             document.getElementById("contactLawyerBtn").addEventListener("click", function () {
