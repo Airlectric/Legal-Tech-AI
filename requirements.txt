@@ -104,5 +104,6 @@ tzlocal==5.2
 urllib3==2.2.1
 validators==0.28.1
 watchdog==4.0.0
+whitenoise==6.6.0
 yarl==1.9.4
 zipp==3.18.1
