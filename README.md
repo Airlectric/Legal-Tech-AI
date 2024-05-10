@@ -22,7 +22,7 @@
 - [Contact Information](#contact-information)
 
 ## Introduction
-Welcome to LegalTech, a project designed to empower access to justice in Ghana by leveraging AI technology. This platform aims to bridge the gap between individuals and legal assistance, providing personalized legal guidance, virtual consultations with legal experts, and automated document preparation services for common legal issues.
+Welcome to LegalTech, a project designed to empower access to justice in Ghana by leveraging AI technology. This platform aims to bridge the gap between individuals and legal assistance, providing personalized legal guidance, virtual consultations with legal experts,  services for common legal issues.
 
 ![LegalTech](images/legaltech.jpg)
 
