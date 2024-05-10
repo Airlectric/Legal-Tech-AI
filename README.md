@@ -163,7 +163,7 @@ The application is designed to be responsive, ensuring accessibility and usabili
 
 ### Video of the application 
 
-[![Watch the video](images/home.JPG)](https://www.youtube.com/embed/https://youtu.be/nKTInE9HHd4)
+[![Watch the video](images/home.JPG)](https://youtu.be/nKTInE9HHd4)
 
 
 
