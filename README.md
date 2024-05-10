@@ -120,6 +120,9 @@ Click on the image below to watch the video
 
 [![Watch the video](images/home.JPG)](https://www.youtube.com/embed/nKTInE9HHd4)
 
+## URL link to the live django web app deployed on Railway
+
+[LegalTech AI](https://legaltech-ai.up.railway.app/)
 
 ## Application Screenshots
 
