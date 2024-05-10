@@ -161,6 +161,11 @@ The email notification includes details about the client's inquiry, allowing the
 
 The application is designed to be responsive, ensuring accessibility and usability across various devices.
 
+### Video of the application 
+
+[![Watch the video](images/home.JPG)](https://www.youtube.com/embed/https://youtu.be/nKTInE9HHd4)
+
+
 
 
 ## Conclusion
