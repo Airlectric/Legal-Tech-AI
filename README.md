@@ -30,13 +30,12 @@ Welcome to LegalTech, a project designed to empower access to justice in Ghana b
 - **AI-Powered Matchmaking**: Matches lawyers with clients based on their legal needs.
 - **AI-Generated Advice**: Provides free legal advice to users based on AI-generated insights.
 - **Subscription-Based Consultations**: Offers premium consultations with legal experts for a subscription fee.
-- **Automated Document Preparation**: Assists users in preparing legal documents.
 - **Responsive Design**: Ensures accessibility and usability across various devices.
 
 ## Technologies Used
 - **Frontend**: HTML, CSS, JavaScript
 - **Backend**: Django (Python)
-- **Database**: SQlite
+- **Database**: DB SQlite
 - **AI and Machine Learning**: OpenAI, LangChain
 - **Other Tools**: Bootstrap, jQuery, AJAX
 
@@ -51,8 +50,8 @@ Welcome to LegalTech, a project designed to empower access to justice in Ghana b
    ```
 3. Set up the virtual environment (optional but recommended).
    ```
-   python3 -m venv env
-   source env/bin/activate
+   python -m venv env
+   source env/Scripts/activate
    ```
 4. Install the dependencies.
    ```
@@ -60,6 +59,7 @@ Welcome to LegalTech, a project designed to empower access to justice in Ghana b
    ```
 5. Apply migrations to set up the database.
    ```
+   python manage.py makemigrations
    python manage.py migrate
    ```
 6. Run the development server.
@@ -115,6 +115,10 @@ The break-even analysis for LegalTech is based on the projected number of free u
 - **Marketing and Sales Expenses**: Covers costs associated with digital marketing campaigns, partnerships with legal aid organizations, and sales efforts to attract both users and lawyers to the platform.
 - **Operational Costs**: Encompasses ongoing expenses for server maintenance, customer support, and other operational needs.
 
+## Video of the application 
+Click on the image below to watch the video
+
+[![Watch the video](https://img.youtube.com/vi/nKTInE9HHd4/maxresdefault.jpg)](https://www.youtube.com/embed/nKTInE9HHd4)
 
 
 ## Application Screenshots
@@ -160,11 +164,6 @@ The email notification includes details about the client's inquiry, allowing the
 ![Responsive Design](images/responsive_design.JPG)
 
 The application is designed to be responsive, ensuring accessibility and usability across various devices.
-
-### Video of the application 
-
-[![Watch the video](https://img.youtube.com/vi/nKTInE9HHd4/maxresdefault.jpg)](https://www.youtube.com/embed/nKTInE9HHd4)
-
 
 
 
