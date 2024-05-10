@@ -118,7 +118,7 @@ The break-even analysis for LegalTech is based on the projected number of free u
 ## Video of the application 
 Click on the image below to watch the video
 
-[![Watch the video](https://img.youtube.com/vi/nKTInE9HHd4/maxresdefault.jpg)](https://www.youtube.com/embed/nKTInE9HHd4)
+[![Watch the video](images/home.JPG)](https://www.youtube.com/embed/nKTInE9HHd4)
 
 
 ## Application Screenshots
